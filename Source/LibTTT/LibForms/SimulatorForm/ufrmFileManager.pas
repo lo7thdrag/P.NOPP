@@ -453,12 +453,12 @@ begin
   if not Assigned(FSelectedInboxFileTransfer) then
     Exit;
 
-  if FSelectedFileTransfer.FileTransferStatus <> 1 then
+  if FSelectedInboxFileTransfer.FileTransferStatus <> 1 then
   begin
     rec.OrderID := READ_FILE_TRANSFER;
-    rec.FileTransferId := FSelectedFileTransfer.IdFileTransfer;
-    rec.SenderUserRoleId := FSelectedFileTransfer.IdUserRoleSendingFileTransfer;
-    rec.ReceiverUserRoleId := FSelectedFileTransfer.IdUserRoleReceiveFileTransfer;
+    rec.FileTransferId := FSelectedInboxFileTransfer.IdFileTransfer;
+    rec.SenderUserRoleId := FSelectedInboxFileTransfer.IdUserRoleSendingFileTransfer;
+    rec.ReceiverUserRoleId := FSelectedInboxFileTransfer.IdUserRoleReceiveFileTransfer;
     rec.FileTransferStatus := 1; {centang1}
 
     simMgrClient.netSend_CmdSendFileTransfer(rec);
@@ -528,7 +528,7 @@ begin
     if (Item = nil) or (Item.Data = nil) then
     Exit;
 
-    FSelectedFileTransfer := TFileTransfer(lvInbox.Selected.Data);
+    FSelectedInboxFileTransfer := TFileTransfer(lvInbox.Selected.Data);
 
   end;
 end;
@@ -544,7 +544,7 @@ begin
     if (Item = nil) or (Item.Data = nil) then
     Exit;
 
-    FSelectedFileTransfer := TFileTransfer(lvSent.Selected.Data);
+    FSelectedSentFileTransfer := TFileTransfer(lvSent.Selected.Data);
 
   end;
 end;
