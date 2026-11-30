@@ -10,7 +10,7 @@ uses
 
   {Project Uses}
   MapXLib_TLB, uCoordConvertor, uLibSetting, uT3SimManager, uSimMgr_Client, uRecordData, uNetBaseSocket, uClassData, ufrmCreateTab,
-  ufrmImageInsert, ufrmOverlayTools, uConstantaData, ufrmBrowseMap, uBaseCoordSystem, uDataTypes,
+  ufrmImageInsert, ufrmOverlayTools, uConstantaData, ufrmBrowseMap, uBaseCoordSystem, uDataTypes,  Types,
   Vcl.Menus;
 
 type
@@ -108,6 +108,12 @@ type
     FDragging : Boolean;
     FOffsetX  : Double;
     FOffsetY  : Double;
+
+    FIsMouseDown : Boolean;
+    FSelectionRectStart : Types.TPoint;
+    FSelectionRectEnd : Types.TPoint;
+    FZoomRectStart :Types.TPoint;
+    FZoomRectEnd : Types.TPoint;
 
     procedure RoundCornerOf(Control: TWinControl; val1, val2: Integer);
 
@@ -525,7 +531,7 @@ procedure TfrmSituationBoard.Map1DrawUserLayer(ASender: TObject;
   sx, sy, ex, ey: Integer;
 //  itemStart, itemEnd  : TFlagPoint;
 begin
-  if not Assigned(FCanvas) then
+if not Assigned(FCanvas) then
     Exit;
   FCanvas.Handle := hOutputDC;
 
@@ -533,6 +539,18 @@ begin
     SimManager.SimOverlay.Draw(FCanvas, Map1, FSelectedTabProperties.IdOverlayTab);
 
   simMgrClient.DrawFlagPoint.Draw(FCanvas);
+
+  if FIsMouseDown and btnZoomIn.Down then
+  begin
+    with FCanvas do
+    begin
+      Pen.Color := clWhite;
+      Pen.Width := 1;
+      Pen.Style := psDash;
+      Brush.Style := bsClear;
+      Rectangle(FZoomRectStart.X, FZoomRectStart.Y, FZoomRectEnd.X, FZoomRectEnd.Y);
+    end;
+  end;
 
 end;
 
@@ -796,8 +814,17 @@ var
   xTemp, yTemp : Double;
   posXTemp, posYTemp : Integer;
 begin
-  simMgrClient.Converter.ConvertToMap(X, Y, xTemp, yTemp);
+  {$Region ' Set Zoom '}
+  if btnZoomIn.Down then
+  begin
+    FIsMouseDown := True;
 
+    FZoomRectStart := Types.Point(X, Y);
+    FZoomRectEnd := Types.Point(X, Y);
+  end;
+
+
+  {$ENDREGION}
   {$REGION ' Klik Kiri '}
   if Button = mbLeft then
   begin
@@ -940,36 +967,54 @@ end;
 
 procedure TfrmSituationBoard.Map1MouseMove(Sender: TObject; Shift: TShiftState;
   X, Y: Integer);
- var
-  xx: Double;
-  yy: Double;
 begin
-//  FConverter.ConvertToMap(X, Y, xx, yy);
-//
-//  lblBearing.Caption := FormatFloat('0.00', CalcBearing(Map1.CenterX,
-//    Map1.CenterY, xx, yy));
-//  lblDistance.Caption := FormatFloat('0.00',
-//    FConverter.Distance_nmi(Map1.CenterX, Map1.CenterY, xx, yy));
-//  getGridCursorPos;
-
-  if FDragging then
+ {$Region ' Set Zoom '}
+  if btnZoomIn.Down and FIsMouseDown then
   begin
-    simMgrClient.Converter.ConvertToMap(X, Y, xx, yy);
-
-    frmOverlayTools.MoveTableShape(FOffsetX, FOffsetY, xx, yy);
-
-    FOffsetX := xx;
-    FOffsetY := yy;
-
+    FZoomRectEnd := Types.Point(X, Y);
     Map1.Repaint;
   end;
-
 end;
 
 procedure TfrmSituationBoard.Map1MouseUp(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: Integer);
+ var
+  midXScreen, midYScreen: Integer;
+  mapX, mapY: Double;
+  dragW, dragH: Integer;
 begin
-//  if isCapturingScreen then
+ if Button = mbLeft then
+  begin
+    if btnZoomIn.Down and FIsMouseDown then
+    begin
+      FIsMouseDown := False;
+      FZoomRectEnd := Point(X, Y);
+
+      dragW := Abs(FZoomRectEnd.X - FZoomRectStart.X);
+      dragH := Abs(FZoomRectEnd.Y - FZoomRectStart.Y);
+
+      if (dragW > 5) and (dragH > 5) then
+      begin
+        midXScreen := (FZoomRectStart.X + FZoomRectEnd.X) div 2;
+        midYScreen := (FZoomRectStart.Y + FZoomRectEnd.Y) div 2;
+
+        simMgrClient.Converter.ConvertToMap(midXScreen, midYScreen, mapX, mapY);
+        Map1.CenterX := mapX;
+        Map1.CenterY := mapY;
+
+        if Map1.Width > 0 then
+          Map1.ZoomTo(Map1.Zoom * (dragW / Map1.Width), Map1.CenterX, Map1.CenterY);
+      end;
+
+      Map1.OnMapViewChanged := Map1MapViewChanged;
+      Map1.Repaint;
+      Exit;
+    end;
+
+    FDragging := False;
+    isDraggingTable := False;
+
+    //  if isCapturingScreen then
 //  begin
 //    with fscrCapture do
 //    begin
@@ -1001,10 +1046,6 @@ begin
 //    end;
 //  end;
 //  Map1.Repaint; // dimatikan dl, msh coba polygon nya
-  if Button = mbLeft then
-  begin
-    FDragging := False;
-    isDraggingTable := False;
   end;
 end;
 
