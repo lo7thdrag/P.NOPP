@@ -450,6 +450,9 @@ var
   Inboxpath, sourceFileTemp : string;
 
 begin
+  if not Assigned(FSelectedInboxFileTransfer) then
+    Exit;
+
   if FSelectedFileTransfer.FileTransferStatus <> 1 then
   begin
     rec.OrderID := READ_FILE_TRANSFER;
