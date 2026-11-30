@@ -118,7 +118,7 @@ begin
   cbbxShareTo.ItemIndex := -1;
   SetLength(fileNameArray,0);
   SetLength(pathFileArray,0);
-  frmFileManager.Width := 214;
+  frmFileManager.Width := 217;
 end;
 
 procedure TfrmFileManager.cbbxShareToDropDown(Sender: TObject);
@@ -142,6 +142,7 @@ procedure TfrmFileManager.FormShow(Sender: TObject);
 begin
   cbbxShareTo.ItemIndex := -1;
   lstbxFileShareName.Clear;
+  frmFileManager.Width := 217;
 end;
 
 procedure TfrmFileManager.imgbtnChooseFileClick(Sender: TObject);
@@ -635,6 +636,8 @@ begin
       li.SubItems.Add('Terkirim ')
     else
       li.SubItems.Add('Terbaca ');
+
+    li.Data :=  FileTransferTemp;
   end;
 end;
 

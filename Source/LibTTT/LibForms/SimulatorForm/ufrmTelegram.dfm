@@ -45,7 +45,7 @@ object frmTelegram: TfrmTelegram
       Font.Style = []
       ParentFont = False
     end
-    object pnlInbox: TPanel
+    object pnlSent: TPanel
       Left = 528
       Top = 0
       Width = 454
@@ -53,11 +53,25 @@ object frmTelegram: TfrmTelegram
       BevelOuter = bvNone
       Color = 3023637
       ParentBackground = False
-      TabOrder = 1
-      Visible = False
-      object ImageButton2: TImageButton
-        Left = 425
-        Top = 8
+      TabOrder = 2
+      object Label1: TLabel
+        Tag = 3
+        Left = 150
+        Top = 14
+        Width = 154
+        Height = 29
+        Cursor = crHandPoint
+        Caption = 'Sent Telegram'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = 12826787
+        Font.Height = -27
+        Font.Name = 'Jefferies'
+        Font.Style = []
+        ParentFont = False
+      end
+      object ImageButton1: TImageButton
+        Left = 428
+        Top = 5
         Width = 19
         Height = 19
         OnClick = btnClosePanelSendTelegramClick
@@ -111,13 +125,14 @@ object frmTelegram: TfrmTelegram
           7DEF21217CFF21217DEF21217CBF20207D8F20207F2000000000000000000000
           00000000000000000000}
       end
-      object imgbtnOpen: TImageButton
+      object imgbtnOpenSent: TImageButton
         Left = 180
         Top = 459
         Width = 94
         Height = 31
+        Cursor = crHandPoint
         Enabled = False
-        OnClick = lblOpenClick
+        OnClick = lblOpenSentClick
         Picture.Data = {
           CA2D0000424DCA2D00000000000042000000280000005E0000001F0000000100
           200003000000882D0000130B0000130B000000000000000000000000FF0000FF
@@ -487,7 +502,7 @@ object frmTelegram: TfrmTelegram
           95FFF3D595FFF3D595FFF3D595FFF3D595FFF3D595FFF3D595FFF3D595EFF3D6
           94BFF4D7965F0000000000000000}
       end
-      object lblOpen: TLabel
+      object lblOpenSent: TLabel
         Tag = 3
         Left = 211
         Top = 464
@@ -502,24 +517,9 @@ object frmTelegram: TfrmTelegram
         Font.Name = 'Deusex'
         Font.Style = []
         ParentFont = False
-        OnClick = lblOpenClick
+        OnClick = lblOpenSentClick
       end
-      object Label3: TLabel
-        Tag = 3
-        Left = 147
-        Top = 8
-        Width = 159
-        Height = 29
-        Cursor = crHandPoint
-        Caption = 'Inbox Telegram'
-        Font.Charset = ANSI_CHARSET
-        Font.Color = 12826787
-        Font.Height = -27
-        Font.Name = 'Jefferies'
-        Font.Style = []
-        ParentFont = False
-      end
-      object lvInbox: TListView
+      object lvSent: TListView
         Left = 21
         Top = 53
         Width = 411
@@ -527,7 +527,7 @@ object frmTelegram: TfrmTelegram
         Color = clWhite
         Columns = <
           item
-            Caption = 'User Role'
+            Caption = 'Sent To'
             Width = 150
           end
           item
@@ -551,7 +551,7 @@ object frmTelegram: TfrmTelegram
         ParentFont = False
         TabOrder = 0
         ViewStyle = vsReport
-        OnSelectItem = lvInboxSelectItem
+        OnSelectItem = lvSentSelectItem
       end
     end
     object pnlBase: TPanel
@@ -1683,7 +1683,7 @@ object frmTelegram: TfrmTelegram
         end
       end
     end
-    object pnlSent: TPanel
+    object pnlInbox: TPanel
       Left = 528
       Top = 0
       Width = 454
@@ -1691,25 +1691,11 @@ object frmTelegram: TfrmTelegram
       BevelOuter = bvNone
       Color = 3023637
       ParentBackground = False
-      TabOrder = 2
-      object Label1: TLabel
-        Tag = 3
-        Left = 150
-        Top = 14
-        Width = 154
-        Height = 29
-        Cursor = crHandPoint
-        Caption = 'Sent Telegram'
-        Font.Charset = ANSI_CHARSET
-        Font.Color = 12826787
-        Font.Height = -27
-        Font.Name = 'Jefferies'
-        Font.Style = []
-        ParentFont = False
-      end
-      object ImageButton1: TImageButton
-        Left = 428
-        Top = 5
+      TabOrder = 1
+      Visible = False
+      object ImageButton2: TImageButton
+        Left = 425
+        Top = 8
         Width = 19
         Height = 19
         OnClick = btnClosePanelSendTelegramClick
@@ -1763,14 +1749,13 @@ object frmTelegram: TfrmTelegram
           7DEF21217CFF21217DEF21217CBF20207D8F20207F2000000000000000000000
           00000000000000000000}
       end
-      object imgbtnOpenSent: TImageButton
+      object imgbtnOpen: TImageButton
         Left = 180
         Top = 459
         Width = 94
         Height = 31
-        Cursor = crHandPoint
         Enabled = False
-        OnClick = lblOpenSentClick
+        OnClick = lblOpenClick
         Picture.Data = {
           CA2D0000424DCA2D00000000000042000000280000005E0000001F0000000100
           200003000000882D0000130B0000130B000000000000000000000000FF0000FF
@@ -2140,7 +2125,7 @@ object frmTelegram: TfrmTelegram
           95FFF3D595FFF3D595FFF3D595FFF3D595FFF3D595FFF3D595FFF3D595EFF3D6
           94BFF4D7965F0000000000000000}
       end
-      object lblOpenSent: TLabel
+      object lblOpen: TLabel
         Tag = 3
         Left = 211
         Top = 464
@@ -2155,9 +2140,24 @@ object frmTelegram: TfrmTelegram
         Font.Name = 'Deusex'
         Font.Style = []
         ParentFont = False
-        OnClick = lblOpenSentClick
+        OnClick = lblOpenClick
       end
-      object lvSent: TListView
+      object Label3: TLabel
+        Tag = 3
+        Left = 147
+        Top = 8
+        Width = 159
+        Height = 29
+        Cursor = crHandPoint
+        Caption = 'Inbox Telegram'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = 12826787
+        Font.Height = -27
+        Font.Name = 'Jefferies'
+        Font.Style = []
+        ParentFont = False
+      end
+      object lvInbox: TListView
         Left = 21
         Top = 53
         Width = 411
@@ -2165,7 +2165,7 @@ object frmTelegram: TfrmTelegram
         Color = clWhite
         Columns = <
           item
-            Caption = 'Sent To'
+            Caption = 'User Role'
             Width = 150
           end
           item
@@ -2189,7 +2189,7 @@ object frmTelegram: TfrmTelegram
         ParentFont = False
         TabOrder = 0
         ViewStyle = vsReport
-        OnSelectItem = lvSentSelectItem
+        OnSelectItem = lvInboxSelectItem
       end
     end
   end

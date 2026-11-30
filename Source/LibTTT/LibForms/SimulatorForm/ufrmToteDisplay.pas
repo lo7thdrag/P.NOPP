@@ -56,6 +56,7 @@ type
     cbbSubRole: TComboBox;
     lblSearch: TLabel;
     imgKotak: TImage;
+    Image1: TImage;
 
     {$REGION 'Console List'}
     procedure pnlConsoleListManajemenShow;

@@ -39,10 +39,10 @@
   <officer id="Officer" name="Officer Group">   
     <console ip="192.168.1.88" name="INWO PROGRAMMER"></console>
  
-    <console ip="192.168.1.11" name="INWO OFFICIAL 1"></console>  
+    <console ip="192.168.84.136" name="INWO OFFICIAL 1"></console>  
     <console ip="192.168.1.12" name="INWO OFFICIAL 2"></console>
     <console ip="192.168.1.13" name="INWO OFFICIAL 3"></console>
-    <console ip="192.168.1.14" name="INWO OFFICIAL 4"></console>
+    <console ip="192.168.84.138" name="INWO OFFICIAL 4"></console>
     <console ip="192.168.1.15" name="INWO OFFICIAL 5"></console>
     <console ip="192.168.1.16" name="INWO OFFICIAL 6"></console>
     <console ip="192.168.1.17" name="INWO OFFICIAL 7"></console>

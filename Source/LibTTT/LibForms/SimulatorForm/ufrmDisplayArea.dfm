@@ -64193,7 +64193,6 @@ object frmDisplayArea: TfrmDisplayArea
                 Width = 217
               end
               item
-                Alignment = taCenter
                 Caption = 'Console'
                 Width = 217
               end>

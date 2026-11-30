@@ -2577,7 +2577,6 @@ begin
   if not Assigned(frmTelegram) then
     frmTelegram := TfrmTelegram.Create(Self);
 
-//  frmTelegram.Show;
   try
     if frmTelegram.Showing then
       frmTelegram.Close
@@ -2610,27 +2609,6 @@ end;
 
 procedure TfrmDisplayArea.VideoConferenceClick(Sender: TObject);
 begin
-//  if not Assigned(frmVideoConference) then
-//    frmVideoConference := TfrmVideoConference.Create(Self);
-//
-//  try
-//    with frmVideoConference do
-//    begin
-//      Show;
-//    end;
-//  finally
-//  end;
-
-
-
-//  try
-//    with frmFileManager do
-//    begin
-//      Show;
-//    end;
-//  finally
-//  end;
-
   if not Assigned(frmFileManager) then
     frmFileManager := TfrmFileManager.Create(Self);
 
