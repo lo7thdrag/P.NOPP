@@ -1159,10 +1159,18 @@ end;
 procedure TT3SimManager.OnSyncUserChat(const rec: TRecTCPChatting);
 var
   chatTemp : Tchatting;
+  isNew : Boolean;
 
 begin
 
-  chatTemp := TChatting.Create;
+  isNew := False;
+  chatTemp := SimChatting.GetChattingById(rec.ChatId);
+
+  if not Assigned(chatTemp) then
+  begin
+    chatTemp := TChatting.Create;
+    isNew := True;
+  end;
 
   chatTemp.IdChat := rec.ChatId;
   chatTemp.IdUserRoleSending := rec.SenderUserRoleId;
@@ -1170,7 +1178,8 @@ begin
   chatTemp.ChatMessage := rec.ChatMessage;
   chatTemp.ChatStatus := rec.ChatStatus;
 
-  SimChatting.ChattingList.Add(chatTemp);
+  if isNew then
+    SimChatting.ChattingList.Add(chatTemp);
 
 end;
 
