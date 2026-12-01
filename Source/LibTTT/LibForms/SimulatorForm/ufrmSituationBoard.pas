@@ -10,7 +10,7 @@ uses
 
   {Project Uses}
   MapXLib_TLB, uCoordConvertor, uLibSetting, uT3SimManager, uSimMgr_Client, uRecordData, uNetBaseSocket, uClassData, ufrmCreateTab,
-  ufrmImageInsert, ufrmOverlayTools, uConstantaData, ufrmBrowseMap, uBaseCoordSystem, uDataTypes,
+  ufrmImageInsert, ufrmOverlayTools, uConstantaData, ufrmBrowseMap, uBaseCoordSystem, uDataTypes,  Types,
   Vcl.Menus;
 
 type
@@ -108,6 +108,10 @@ type
     FDragging : Boolean;
     FOffsetX  : Double;
     FOffsetY  : Double;
+
+    FIsMouseDown : Boolean;
+    FZoomRectStart :Types.TPoint;
+    FZoomRectEnd : Types.TPoint;
 
     procedure RoundCornerOf(Control: TWinControl; val1, val2: Integer);
 
@@ -534,6 +538,17 @@ begin
 
   simMgrClient.DrawFlagPoint.Draw(FCanvas);
 
+    if FIsMouseDown and btnZoomIn.Down then
+  begin
+    with FCanvas do
+    begin
+      Pen.Color := clWhite;
+      Pen.Width := 1;
+      Pen.Style := psDash;
+      Brush.Style := bsClear;
+      Rectangle(FZoomRectStart.X, FZoomRectStart.Y, FZoomRectEnd.X, FZoomRectEnd.Y);
+    end;
+  end;
 end;
 
 procedure TfrmSituationBoard.Map1MapViewChanged(Sender: TObject);
@@ -798,6 +813,15 @@ var
 begin
   simMgrClient.Converter.ConvertToMap(X, Y, xTemp, yTemp);
 
+  {$Region ' Set Zoom '}
+  if btnZoomIn.Down then
+  begin
+    FIsMouseDown := True;
+
+    FZoomRectStart := Types.Point(X, Y);
+    FZoomRectEnd := Types.Point(X, Y);
+  end;
+
   {$REGION ' Klik Kiri '}
   if Button = mbLeft then
   begin
@@ -964,6 +988,14 @@ begin
     Map1.Repaint;
   end;
 
+   {$Region ' Set Zoom '}
+  if btnZoomIn.Down and FIsMouseDown then
+  begin
+    FZoomRectEnd := Types.Point(X, Y);
+    Map1.Repaint;
+  end;
+  {$ENDREGION}
+
 end;
 
 procedure TfrmSituationBoard.Map1MouseUp(Sender: TObject; Button: TMouseButton;
@@ -1006,6 +1038,14 @@ begin
     FDragging := False;
     isDraggingTable := False;
   end;
+
+  if btnZoomIn.Down and FIsMouseDown then
+  begin
+    FIsMouseDown := False;
+    FZoomRectEnd:= Types.Point(X, Y);
+    Map1.OnMapViewChanged := Map1MapViewChanged;
+    Map1.Repaint;
+end;
 end;
 
 procedure TfrmSituationBoard.miDeleteClick(Sender: TObject);
