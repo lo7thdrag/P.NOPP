@@ -1159,10 +1159,18 @@ end;
 procedure TT3SimManager.OnSyncUserChat(const rec: TRecTCPChatting);
 var
   chatTemp : Tchatting;
+  isNew : Boolean;
 
 begin
 
-  chatTemp := TChatting.Create;
+  isNew := False;
+  chatTemp := SimChatting.GetChattingById(rec.ChatId);
+
+  if not Assigned(chatTemp) then
+  begin
+    chatTemp := TChatting.Create;
+    isNew := True;
+  end;
 
   chatTemp.IdChat := rec.ChatId;
   chatTemp.IdUserRoleSending := rec.SenderUserRoleId;
@@ -1170,25 +1178,33 @@ begin
   chatTemp.ChatMessage := rec.ChatMessage;
   chatTemp.ChatStatus := rec.ChatStatus;
 
-  SimChatting.ChattingList.Add(chatTemp);
+  if isNew then
+    SimChatting.ChattingList.Add(chatTemp);
 
 end;
 
 procedure TT3SimManager.OnSyncUserFileTransfer( const rec: TRecTCPFileTransfer);
 var
   FileTransferTemp : TFileTransfer;
+  isNew : Boolean;
 
 begin
-  SimFileTransfer.FileTransferList.Clear;
+  isNew := False;
+  FileTransferTemp := SimFileTransfer.GetFileTransferById(rec.FileTransferId);
 
-  FileTransferTemp := TFileTransfer.Create;
+   if not Assigned(FileTransferTemp) then
+  begin
+    FileTransferTemp := TFileTransfer.Create;
+    isNew := True;
+  end;
 
   FileTransferTemp.IdFileTransfer := rec.FileTransferId;
   FileTransferTemp.IdUserRoleSendingFileTransfer := rec.SenderUserRoleId;
   FileTransferTemp.IdUserRoleReceiveFileTransfer:= rec.ReceiverUserRoleId;
   FileTransferTemp.FileTransferMessage := rec.FileTransferMessage;
 
-  SimFileTransfer.FileTransferList.Add(FileTransferTemp);
+  if isNew then
+    SimFileTransfer.FileTransferList.Add(FileTransferTemp);
 
 end;
 
@@ -1213,18 +1229,26 @@ end;
 procedure TT3SimManager.OnSyncUserTelegram(const rec: TRecTCPTelegram);
 var
   TelegramTemp : TTelegram;
+  isNew : Boolean;
 
 begin
-  SimTelegram.TelegramList.Clear;
+  isNew := False;
 
-  TelegramTemp := TTelegram.Create;
+  TelegramTemp := SimTelegram.GetTelegramById(rec.TelegramId);
+
+   if not Assigned(TelegramTemp) then
+  begin
+    TelegramTemp := TFileTransfer.Create;
+    isNew := True;
+  end;
 
   TelegramTemp.IdTelegram := rec.TelegramId;
   TelegramTemp.IdUserRoleSendingTelegram := rec.SenderUserRoleId;
   TelegramTemp.IdUserRoleReceiveTelegram := rec.ReceiverUserRoleId;
   TelegramTemp.TelegramMessage := rec.TelegramMessage;
 
-  SimTelegram.TelegramList.Add(TelegramTemp);
+  if isNew then
+    SimTelegram.TelegramList.Add(TelegramTemp);
 
 end;
 
