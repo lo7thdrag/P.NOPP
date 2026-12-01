@@ -816,7 +816,7 @@ begin
       SQL.Add('Tipe_File=' + QuotedStr(rec.Tipe_File)+',');
       SQL.Add('Modified_Date=' + QuotedStr(rec.Modified_Date)+',');
       SQL.Add('Modified_By=' + QuotedStr(rec.Modified_By)+',');
-      SQL.Add('Role=' + IntToStr(rec.Role));
+//      SQL.Add('Role=' + IntToStr(rec.Role)+',');
       SQL.Add('id_User=' + IntToStr(rec.id_User));
       SQL.Add(' WHERE (ID_File =' + IntToStr(rec.ID_File) + ')');
       ExecSQL;
