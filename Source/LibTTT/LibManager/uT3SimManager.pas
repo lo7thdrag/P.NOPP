@@ -1238,7 +1238,7 @@ begin
 
    if not Assigned(TelegramTemp) then
   begin
-    TelegramTemp := TFileTransfer.Create;
+    TelegramTemp := TTelegram.Create;
     isNew := True;
   end;
 
