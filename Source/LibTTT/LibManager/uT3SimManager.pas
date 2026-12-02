@@ -1202,6 +1202,7 @@ begin
   FileTransferTemp.IdUserRoleSendingFileTransfer := rec.SenderUserRoleId;
   FileTransferTemp.IdUserRoleReceiveFileTransfer:= rec.ReceiverUserRoleId;
   FileTransferTemp.FileTransferMessage := rec.FileTransferMessage;
+  FileTransferTemp.FileTransferStatus := rec.FileTransferStatus;
 
   if isNew then
     SimFileTransfer.FileTransferList.Add(FileTransferTemp);
@@ -1246,6 +1247,7 @@ begin
   TelegramTemp.IdUserRoleSendingTelegram := rec.SenderUserRoleId;
   TelegramTemp.IdUserRoleReceiveTelegram := rec.ReceiverUserRoleId;
   TelegramTemp.TelegramMessage := rec.TelegramMessage;
+  TelegramTemp.TelegramStatus := rec.TelegramStatus;
 
   if isNew then
     SimTelegram.TelegramList.Add(TelegramTemp);
