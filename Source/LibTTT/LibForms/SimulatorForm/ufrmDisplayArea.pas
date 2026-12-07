@@ -442,6 +442,8 @@ type
 
     procedure SetPanelController;
 
+    procedure LoadBackgroundByRole;
+
   end;
 
   function frmDisplayArea_Instance: TfrmDisplayArea;
@@ -539,12 +541,12 @@ end;
 procedure TfrmDisplayArea.FormShow(Sender: TObject);
 begin
 
-  with simMgrClient.MyConsoleData do
-  begin
-    lblConsoleName.Caption := Identifier;
-    lblRole.Caption := UserRoleData.FRoleData.RoleAcronim;
-    lblSubRole.Caption := UserRoleData.FSubRoleData.SubRoleAcronim;
-    lblUserRoleIdentifier.Caption := UserRoleData.FData.UserRoleAcronim;
+//  with simMgrClient.MyConsoleData do
+//  begin
+//    lblConsoleName.Caption := Identifier;
+//    lblRole.Caption := UserRoleData.FRoleData.RoleAcronim;
+//    lblSubRole.Caption := UserRoleData.FSubRoleData.SubRoleAcronim;
+//    lblUserRoleIdentifier.Caption := UserRoleData.FData.UserRoleAcronim;
 
 //    if UserRoleData.FData.SubRoleIndex = 5 then
 //      imgMainBackground.Picture.LoadFromFile(vGameDataSetting.ImageBackgroundLogin + 'wallpaperNTWODisplayArea.png')
@@ -554,7 +556,7 @@ begin
 //      imgMainBackground.Picture.LoadFromFile(vGameDataSetting.ImageBackgroundLogin + 'wallpaperINWODisplayArea.png')
 //    else if UserRoleData.FData.SubRoleIndex = 2 then
 //      imgMainBackground.Picture.LoadFromFile(vGameDataSetting.ImageBackgroundLogin + 'wallpaperINWODisplayArea.png')
-  end;
+//  end;
 
 //  if simMgrClient.MyConsoleData.Group = cgInstructor then
 //  begin
@@ -564,6 +566,7 @@ begin
 //  begin
 //    SetPanelOfficial;
 //  end;
+   LoadBackgroundByRole;
 
   if vGameDataSetting.FormController then
   begin
@@ -2888,6 +2891,31 @@ begin
       simMgrClient.SendFileTransferRead(FSelectedUserFileTransfer.FData.UserRoleIndex);
   end;
 
+end;
+
+procedure TfrmDisplayArea.LoadBackgroundByRole;
+const
+  RoleNames: array[0..6] of string =
+    ('INWO', 'ATWO', 'NTWO', 'ALWO', 'CDWO', 'LFWO', 'SUWO');
+var
+  basePath, fullPath: string;
+begin
+  basePath := ExtractFilePath(Application.ExeName) +
+              'data\Image DBEditor\Interface\Background\';
+
+  fullPath := basePath + 'BackgroundDisplayArea.png'; // default
+
+  if (vGameDataSetting.Role >= Low (RoleNames)) and
+     (vGameDataSetting.Role <= High(RoleNames)) then
+  begin
+    if FileExists(basePath + 'BackgroundDisplayArea_' +
+                  RoleNames[vGameDataSetting.Role] + '.png') then
+      fullPath := basePath + 'BackgroundDisplayArea_' +
+                  RoleNames[vGameDataSetting.Role] + '.png';
+  end;
+
+  if FileExists(fullPath) then
+    imgMainBackground.Picture.LoadFromFile(fullPath);
 end;
 
 procedure TfrmDisplayArea.LogOutClick(Sender: TObject);
