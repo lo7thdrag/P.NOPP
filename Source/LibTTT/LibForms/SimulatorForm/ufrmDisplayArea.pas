@@ -558,15 +558,7 @@ begin
 //      imgMainBackground.Picture.LoadFromFile(vGameDataSetting.ImageBackgroundLogin + 'wallpaperINWODisplayArea.png')
 //  end;
 
-//  if simMgrClient.MyConsoleData.Group = cgInstructor then
-//  begin
-//    SetPanelInstruktur;
-//  end
-//  else
-//  begin
-//    SetPanelOfficial;
-//  end;
-   LoadBackgroundByRole;
+  LoadBackgroundByRole;
 
   if vGameDataSetting.FormController then
   begin
@@ -2639,7 +2631,10 @@ begin
   pnlToteDisplay.Height := 35;
 
   if simMgrClient.MyConsoleData.Group = cgInstructor then
-    pnlSituationBoardController.Height := 0
+  begin
+    pnlSituationBoardController.Height := 0;
+    pnlLogout.Height := 0;
+  end
   else
     pnlSituationBoardController.Height := 35;
   pnlServices.Height := 285;

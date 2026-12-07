@@ -95,6 +95,7 @@ type
     FIsLoadData : Boolean;
 
     function GetApp: Boolean;
+    function LoginAsInstructor : Boolean;
 
     procedure RunClientApp();
     procedure KillClientApp();
@@ -950,6 +951,29 @@ begin
   end;
 end;
 
+function TfrmTacticalDisplay.LoginAsInstructor: Boolean;
+var
+  rec : TRecTCP_UserRole;
+
+begin
+  Result := False;
+
+  FselectedUserRole := simMgrClient.SimUserRole.getUserRoleByID(73);
+
+  if Assigned(FselectedUserRole) then
+  begin
+    rec.OrderID       := CORD_ID_LOGIN;
+    rec.UserRoleId    := FselectedUserRole.FData.UserRoleIndex;
+    rec.ConsoleIP     := simMgrClient.MyConsoleData.IpAdrres;
+    rec.ConsoleGroup  := simMgrClient.MyConsoleData.Group;
+    rec.UserRoleInUse := True;
+
+    simMgrClient.netSend_CmdUserState(rec);
+
+    Result := True;
+  end;
+end;
+
 procedure TfrmTacticalDisplay.lstUserRoleLoginDblClick(Sender: TObject);
 begin
   if lstUserRoleLogin.ItemIndex = -1 then
@@ -1119,8 +1143,14 @@ begin
     begin
       if simMgrClient.MyConsoleData.Group = cgInstructor then
       begin
-        imgViewer.Visible := True;
-        Exit;
+        if LoginAsInstructor then
+        begin
+          Exit;
+        end
+        else
+        begin
+          ShowMessage('Can not login as instructor ');
+        end;
       end
       else if simMgrClient.MyConsoleData.Group = cgSituationBoard then
       begin
