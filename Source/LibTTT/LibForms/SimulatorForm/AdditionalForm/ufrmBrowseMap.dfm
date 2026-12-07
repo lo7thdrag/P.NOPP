@@ -15,6 +15,8 @@ object frmBrowseMap: TfrmBrowseMap
   FormStyle = fsStayOnTop
   OldCreateOrder = False
   WindowState = wsMaximized
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
   OnResize = FormResize
   OnShow = FormShow
   PixelsPerInch = 96
@@ -32,9 +34,9 @@ object frmBrowseMap: TfrmBrowseMap
     TabOrder = 0
     object grp1: TGroupBox
       Left = 5
-      Top = 5
+      Top = 75
       Width = 377
-      Height = 710
+      Height = 640
       Align = alClient
       Caption = 'Filename'
       Color = 15131105
@@ -51,7 +53,7 @@ object frmBrowseMap: TfrmBrowseMap
         Left = 2
         Top = 18
         Width = 373
-        Height = 690
+        Height = 620
         Align = alClient
         Color = clWhite
         Font.Charset = DEFAULT_CHARSET
@@ -60,7 +62,7 @@ object frmBrowseMap: TfrmBrowseMap
         Font.Name = 'Tahoma'
         Font.Style = []
         ParentFont = False
-        ScrollWidth = 550
+        ScrollWidth = 1000
         TabOrder = 0
         OnClick = lstGSTGameClick
       end
@@ -109,6 +111,39 @@ object frmBrowseMap: TfrmBrowseMap
         ParentFont = False
         TabOrder = 1
         OnClick = btnOkClick
+      end
+    end
+    object pnlLeftTop: TPanel
+      Left = 5
+      Top = 5
+      Width = 377
+      Height = 70
+      Align = alTop
+      BevelEdges = []
+      BevelOuter = bvNone
+      Color = 2826773
+      ParentBackground = False
+      TabOrder = 2
+      object lblSearch: TLabel
+        Left = 5
+        Top = 15
+        Width = 41
+        Height = 15
+        Caption = 'Search :'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Berlin Sans FB'
+        Font.Style = []
+        ParentFont = False
+      end
+      object edtSearch: TEdit
+        Left = 5
+        Top = 34
+        Width = 388
+        Height = 21
+        TabOrder = 0
+        OnKeyPress = edtSearchKeyPress
       end
     end
   end
@@ -307,7 +342,7 @@ object frmBrowseMap: TfrmBrowseMap
         8FCE119DE300AA004BB851010000009001DC7C010005417269616C000352E30B
         918FCE119DE300AA004BB851010200009001A42C02000B4D61702053796D626F
         6C730000000000000001000100FFFFFF000200FFFFFF00000000000001000000
-        010001180100009060912A01000000000000001C000000000000000000000000
+        010001180100005880740F01000000000000001C000000000000000000000000
         0000000000000000000000000000000000000000000000000000000000000000
         0000000000000000000000000000000000000000000000000000000000000002
         0000000000000000000000000000000000000000000000000000000000000000
@@ -316,7 +351,7 @@ object frmBrowseMap: TfrmBrowseMap
         0000000000000000000000000000000000000000000000000000000000000000
         0000000000000000000000000000000000000000000000000000000000000000
         8076C000000000008056C0000000000080764000000000008056400100000018
-        0100009060912A01000000000000001C00000000000000000000000000000000
+        0100005880740F01000000000000001C00000000000000000000000000000000
         0000000000000000000000000000000000000000000000000000000000000000
         0000000000000000000000000000000000000000000000000000000200000000
         0000000000000000000000000000000000000000000000000000000000000000

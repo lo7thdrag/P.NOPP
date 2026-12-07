@@ -34,6 +34,9 @@ type
     btnOk: TButton;
     pnlMain: TPanel;
     pnlAlignToolbar: TPanel;
+    pnlLeftTop: TPanel;
+    lblSearch: TLabel;
+    edtSearch: TEdit;
     procedure FormShow(Sender: TObject);
     procedure btnCancelClick(Sender: TObject);
     procedure lstGSTGameClick(Sender: TObject);
@@ -48,7 +51,12 @@ type
     procedure btnDragFilterClick(Sender: TObject);
     procedure btnOkClick(Sender: TObject);
     procedure FormResize(Sender: TObject);
+    procedure edtSearchKeyPress(Sender: TObject; var Key: Char);
+    procedure UpdateListScrollWidth;
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
+    FAllMaps : TStringList;   // daftar lengkap nama peta
     FLyrDraw : CMapXLayer;
     FSelectedGameArea : TGame_Area_Definition;
 
@@ -233,6 +241,52 @@ begin
   end;
 end;
 
+procedure TfrmBrowseMap.edtSearchKeyPress(Sender: TObject; var Key: Char);
+var
+  i : Integer;
+  keyword : string;
+begin
+  if Key <> #13 then Exit;
+  Key := #0;   // hilangkan bunyi "beep" saat Enter
+
+  keyword := Trim(edtSearch.Text);
+
+  lstGSTGame.Items.BeginUpdate;
+  try
+    lstGSTGame.Items.Clear;
+
+    if keyword = '' then
+      lstGSTGame.Items.AddStrings(FAllMaps)
+    else
+    begin
+      for i := 0 to FAllMaps.Count - 1 do
+        if ContainsText(FAllMaps[i], keyword) then   // tidak peka huruf besar/kecil
+          lstGSTGame.Items.Add(FAllMaps[i]);
+    end;
+  finally
+    lstGSTGame.Items.EndUpdate;
+  end;
+
+  UpdateListScrollWidth;
+end;
+
+procedure TfrmBrowseMap.UpdateListScrollWidth;
+var
+  i, itemWidth, itemMaxWidth : Integer;
+begin
+  itemMaxWidth := 0;
+  lstGSTGame.Canvas.Font := lstGSTGame.Font;   // pastikan ukuran font sama
+
+  for i := 0 to lstGSTGame.Items.Count - 1 do
+  begin
+    itemWidth := lstGSTGame.Canvas.TextWidth(lstGSTGame.Items[i]);
+    if itemWidth > itemMaxWidth then
+      itemMaxWidth := itemWidth;
+  end;
+
+  SendMessage(lstGSTGame.Handle, LB_SETHORIZONTALEXTENT, itemMaxWidth + 10, 0);
+end;
+
 procedure TfrmBrowseMap.btnZoomClick(Sender: TObject);
 begin
   btnNormal.Down        := false;
@@ -288,6 +342,16 @@ begin
   mpLayer.OnMapViewChanged := mpLayerMapViewChanged;
 end;
 
+procedure TfrmBrowseMap.FormCreate(Sender: TObject);
+begin
+  FAllMaps := TStringList.Create;
+end;
+
+procedure TfrmBrowseMap.FormDestroy(Sender: TObject);
+begin
+  FAllMaps.Free;
+end;
+
 procedure TfrmBrowseMap.FormResize(Sender: TObject);
 begin
   pnlAlignToolbar.Width := ((PanelTop.Width div 2) - Round(193.5));
@@ -317,6 +381,9 @@ begin
     dirP := 'C:\Program Files (x24)\Docs\Map\GameArea';
 
   GetFilename(dirP, lstGSTGame.Items);
+  UpdateListScrollWidth;
+  FAllMaps.Assign(lstGSTGame.Items);  // simpan daftar asli
+  edtSearch.Clear;                    // reset kolom pencarian
 end;
 
 function TfrmBrowseMap.GetCenterFromLayer(out cx, cy: Double): Boolean;
