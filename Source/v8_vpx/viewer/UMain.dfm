@@ -1,6 +1,7 @@
 object FrmMain: TFrmMain
   Left = 0
   Top = 1028
+  Anchors = [akLeft, akBottom]
   BorderStyle = bsNone
   Caption = 'Monitor'
   ClientHeight = 49
@@ -11,6 +12,7 @@ object FrmMain: TFrmMain
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
+  FormStyle = fsStayOnTop
   OldCreateOrder = False
   Position = poDesigned
   OnCloseQuery = FormCloseQuery
@@ -30,8 +32,6 @@ object FrmMain: TFrmMain
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 0
-    ExplicitWidth = 645
-    ExplicitHeight = 309
     object pbDraw: TPaintBox
       Left = 0
       Top = 0
@@ -57,7 +57,6 @@ object FrmMain: TFrmMain
     Color = clAqua
     ParentBackground = False
     TabOrder = 1
-    ExplicitTop = 268
   end
   object tmrClientGetPacket: TTimer
     Enabled = False
