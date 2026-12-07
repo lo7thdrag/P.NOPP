@@ -165,7 +165,8 @@ uses
   ufrmFileManager in '..\LibTTT\LibForms\SimulatorForm\ufrmFileManager.pas' {frmFileManager},
   newClassASTT in '..\LibTTT\libDBScenario\newClassASTT.pas',
   ufPopChat in 'ufPopChat.pas' {frmPopChat},
-  uRemoteHost in '..\RRemote\uRemoteHost.pas' {frmRemoteHost};
+  uRemoteHost in '..\RRemote\uRemoteHost.pas' {frmRemoteHost},
+  uFreezeFrom in '..\LibTTT\LibForms\SimulatorForm\AdditionalForm\uFreezeFrom.pas' {frmFreeze};
 
 {$R *.res}
 
@@ -188,6 +189,7 @@ begin
   Application.CreateForm(TfrmToteDisplay, frmToteDisplay);
   Application.CreateForm(TfrmPopChat, frmPopChat);
   Application.CreateForm(TfrmRemoteHost, frmRemoteHost);
+//  Application.CreateForm(TfrmFreeze, frmFreeze);
   //  Application.CreateForm(TfrmSummaryRadar, frmSummaryRadar);
 //  Application.CreateForm(TfrmSummaryEOD, frmSummaryEOD);
 //  Application.CreateForm(TfrmSummaryESM, frmSummaryESM);

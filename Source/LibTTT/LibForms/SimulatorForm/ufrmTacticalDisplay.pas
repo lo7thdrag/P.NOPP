@@ -87,6 +87,7 @@ type
     procedure imgViewerClick(Sender: TObject);
 
   private
+    FFirstLoad : Boolean;
     FAppGame : TAppExecute;
 //    FTimerbutton : Integer;
     FSelectedSubRole : TSubRole;
@@ -826,6 +827,8 @@ begin
   FAppGame.OnStartExecute := nil;
   FAppGame.OnEndExecute   := nil;
 
+  FFirstLoad := False;
+
   Show;
 end;
 
@@ -957,7 +960,7 @@ begin
   if Assigned(FselectedUserRole) then
   begin
 
-      {$REGION ' pengecekan khusus console instruktur '}
+    {$REGION ' pengecekan khusus console instruktur '}
 //      if simMgrClient.MyConsoleData.Group = cgInstructor then
 //      begin
 //        if not ((FselectedUserRole.FData.UserRoleIdentifier = 'instruktur atwo') or (FselectedUserRole.FData.UserRoleIdentifier = 'instruktur ntwo')
@@ -978,9 +981,9 @@ begin
 //          Exit;
 //        end;
 //      end;
-      {$ENDREGION}
+    {$ENDREGION}
 
-      lblUserIdentifier.Caption := FselectedUserRole.FData.UserRoleIdentifier + ' - ' + FselectedUserRole.FSubRoleData.SubRoleAcronim;
+    lblUserIdentifier.Caption := FselectedUserRole.FData.UserRoleIdentifier + ' - ' + FselectedUserRole.FSubRoleData.SubRoleAcronim;
 
   end;
 
@@ -1114,7 +1117,12 @@ begin
     end
     else
     begin
-      if simMgrClient.MyConsoleData.Group = cgSituationBoard then
+      if simMgrClient.MyConsoleData.Group = cgInstructor then
+      begin
+        imgViewer.Visible := True;
+        Exit;
+      end
+      else if simMgrClient.MyConsoleData.Group = cgSituationBoard then
       begin
         imgViewer.Visible := True;
         Exit;
@@ -1252,6 +1260,11 @@ procedure TfrmTacticalDisplay.UpdateGameState(Sender: TObject);
 begin
 
 //  btnConnect.Visible := True;
+
+  if FFirstLoad then
+    Exit;
+
+  FFirstLoad := True;
   btnLoad.Visible := True;
 
   btnPlanning.Visible := False;

@@ -49,6 +49,7 @@ type
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure pbDrawDblClick(Sender: TObject);
     procedure pbDrawPaint(Sender: TObject);
+    procedure FormShow(Sender: TObject);
   private
     { Private declarations }
     AppSetting: TViewerSetting;
@@ -193,6 +194,11 @@ begin
     FreeAndNil(CompressedStream);
   if Assigned(Decoder) then
     FreeAndNil(Decoder);
+end;
+
+procedure TFrmMain.FormShow(Sender: TObject);
+begin
+  Self.Top := Screen.Monitors[0].Height - Self.Height;
 end;
 
 procedure TFrmMain.Handle_WM_APPINIT(var AMsg: TMessage);

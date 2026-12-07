@@ -1,6 +1,6 @@
 object FrmMain: TFrmMain
   Left = 0
-  Top = 1028
+  Top = 353
   Anchors = [akLeft, akBottom]
   BorderStyle = bsNone
   Caption = 'Monitor'
@@ -19,6 +19,7 @@ object FrmMain: TFrmMain
   OnCreate = FormCreate
   OnDblClick = FormDblClick
   OnDestroy = FormDestroy
+  OnShow = FormShow
   DesignSize = (
     132
     49)

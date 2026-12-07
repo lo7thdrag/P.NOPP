@@ -69249,9 +69249,9 @@ object frmMainGameServer: TfrmMainGameServer
   object Label2: TLabel
     Left = 216
     Top = 38
-    Width = 77
+    Width = 98
     Height = 18
-    Caption = 'Game Time'
+    Caption = 'Game Duration'
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWhite
     Font.Height = -15
@@ -69260,7 +69260,7 @@ object frmMainGameServer: TfrmMainGameServer
     ParentFont = False
   end
   object Label7: TLabel
-    Left = 298
+    Left = 308
     Top = 38
     Width = 25
     Height = 18
