@@ -2413,7 +2413,7 @@ begin
 
   // buat testing
   // {$REGION 'Testing chat diri sendiri'}
-      clbBroadcast.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
+  //    clbBroadcast.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
   // {$ENDREGION}
 
   clbBroadcast.BringToFront;
@@ -2696,7 +2696,7 @@ begin
 
   // buat testing
   // {$REGION 'Testing chat diri sendiri'}
-      lstUserChat.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
+  //    lstUserChat.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
   // {$ENDREGION}
 end;
 
