@@ -6,7 +6,7 @@ uses
   {Delphi Uses}
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
   Vcl.Dialogs, Vcl.StdCtrls, Vcl.Imaging.pngimage, Winapi.ShellAPI, Vcl.Imaging.jpeg, Vcl.ExtCtrls, Vcl.Buttons, Vcl.ComCtrls,
-  System.ImageList, Vcl.ImgList, Vcl.WinXCalendars, AdvTimePickerDropDown, Vcl.FileCtrl, Winapi.TlHelp32,
+  System.ImageList, Vcl.ImgList, Vcl.WinXCalendars, AdvTimePickerDropDown, Vcl.FileCtrl, Winapi.TlHelp32, Vcl.CheckLst,
 
   {Project Uses}
   uRecordData, uConstantaData, uSimMgr_Client, uT3SimManager, uClassData, ufrmVideoConference, ufrmSituationBoard,
@@ -71,9 +71,6 @@ type
     btnVideoConference: TSpeedButton;
     lblVideoConference: TLabel;
     mmoChat: TMemo;
-    pnlSparatorchat: TPanel;
-    pnlBottomChat: TPanel;
-    btnSendChat: TButton;
     pnlHeaderChat: TPanel;
     btnCloseChat: TSpeedButton;
     btnUserChat: TSpeedButton;
@@ -89,7 +86,6 @@ type
     Panel3: TPanel;
     Panel4: TPanel;
     Panel6: TPanel;
-    edtChatBox: TEdit;
     imgChrome: TImage;
     Panel7: TPanel;
     pnlMyDesktop: TPanel;
@@ -225,6 +221,17 @@ type
     lvCommunicatonAdrres: TListView;
     lblCommunicationAddres: TLabel;
     imgRefresh: TImage;
+    pnlFilter: TPanel;
+    cbbFilterUserRole: TComboBox;
+    cbbFilterSubRole: TComboBox;
+    chkSelectAll: TCheckBox;
+    clbBroadcast: TCheckListBox;
+    pnlChatBawah: TPanel;
+    pnlBottomChat: TPanel;
+    edtChatBox: TEdit;
+    btnSendChat: TButton;
+    pnlSparatorchat: TPanel;
+    btnBroadcast: TSpeedButton;
 
     procedure btnAOTCClick(Sender: TObject);
 
@@ -330,6 +337,10 @@ type
     procedure btnMessageChatClick(Sender: TObject);
     procedure btnCloseChatClick(Sender: TObject);
     procedure lstUserChatDblClick(Sender: TObject);
+    procedure btnBroadcastClick(Sender: TObject);
+    procedure clbBroadcastClickCheck(Sender: TObject);
+    procedure cbbFilterChange(Sender: TObject);
+    procedure chkSelectAllClick(Sender: TObject);
 
     procedure ShowChatPopupNotify(IdSender, IdReceiver: Integer);
     procedure ShowReadNotify(IdUser: Integer);
@@ -410,6 +421,9 @@ type
     procedure AddCbbRole;
     procedure AddCbbSubRole;
     function GetRoleIndex(id : string):Integer;
+
+    procedure IsiFilter;
+    function LolosFilter(u: TUserRole): Boolean;
 
   public
     ChatOpen          : Boolean;
@@ -2321,6 +2335,11 @@ begin
   begin
     pnlRight.Width := 430;
     pnlMainChatting.BringToFront;
+    lstUserChat.BringToFront;
+    ChatPage := 0;
+    pnlChatBawah.Visible := False;
+    pnlFilter.Visible := False;
+    chkSelectAll.Visible := False;
     lblNamaChat.Caption := 'CHAT';
     ChatOpen := True;
     imgNotifikasi.Visible := False;
@@ -2337,8 +2356,9 @@ begin
   ChatOpen := False;
   mmoChat.Clear;
   edtChatBox.Clear;
-  pnlBottomChat.Visible := False;
-
+  pnlChatBawah.Visible := False;
+  pnlFilter.Visible := False;
+  chkSelectAll.Checked := False;
 end;
 
 procedure TfrmDisplayArea.btnMessageChatClick(Sender: TObject);
@@ -2348,13 +2368,88 @@ end;
 
 procedure TfrmDisplayArea.btnUserChatClick(Sender: TObject);
 begin
+  ChatPage := 0;
   edtChatBox.Clear;
-  pnlBottomChat.Visible := False;
+  pnlChatBawah.Visible := False;
   mmoChat.Clear;
   lblNamaChat.Caption := 'CHAT';
+  pnlFilter.Visible := False;
   lstUserChat.BringToFront;
   UpdateClientChatting;
-  ChatPage := 0;
+  chkSelectAll.Checked := False;
+end;
+
+procedure TfrmDisplayArea.btnBroadcastClick(Sender: TObject);
+var
+  i : Integer;
+  userRoleTemp : TUserRole;
+begin
+  if Sender <> nil then   // hanya saat tombol broadcast ditekan
+  begin
+    cbbFilterUserRole.ItemIndex := 0;
+    cbbFilterSubRole.ItemIndex := 0;
+  end;
+
+  IsiFilter;
+  pnlFilter.Visible := True;
+  ChatPage := 2;
+  mmoChat.Clear;
+  edtChatBox.Clear;
+  lblNamaChat.Caption := 'BROADCAST';
+  pnlChatBawah.Visible := False;
+
+  clbBroadcast.Items.Clear;
+  for i := 0 to simMgrClient.SimUserRole.UserList.Count - 1 do
+  begin
+    userRoleTemp := simMgrClient.SimUserRole.UserList[i];
+    if Assigned(userRoleTemp) and userRoleTemp.isInUse and
+       (userRoleTemp.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) and
+       LolosFilter(userRoleTemp) then
+    begin
+      clbBroadcast.Items.AddObject(userRoleTemp.FData.UserRoleAcronim + ' - ' +
+        userRoleTemp.FSubRoleData.SubRoleIdentifier, userRoleTemp);
+    end;
+  end;
+
+  // buat testing
+  // {$REGION 'Testing chat diri sendiri'}
+      clbBroadcast.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
+  // {$ENDREGION}
+
+  clbBroadcast.BringToFront;
+  UpdateClientChatting;
+  chkSelectAll.Visible := True;
+  clbBroadcastClickCheck(nil);
+end;
+
+procedure TfrmDisplayArea.clbBroadcastClickCheck(Sender: TObject);
+var
+  i, jumlah : Integer;
+begin
+  jumlah := 0;
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+    if clbBroadcast.Checked[i] then
+      Inc(jumlah);
+
+  if not pnlChatBawah.Visible then
+    pnlChatBawah.Top := pnlChatBawah.Parent.ClientHeight;  // paksa paling bawah
+
+  pnlChatBawah.Visible := jumlah > 0;
+
+  // OnClick dimatikan sementara agar tidak mencentang ulang semua item
+  chkSelectAll.OnClick := nil;
+  chkSelectAll.Checked := (jumlah > 0) and (jumlah = clbBroadcast.Items.Count);
+  chkSelectAll.OnClick := chkSelectAllClick;
+end;
+
+procedure TfrmDisplayArea.chkSelectAllClick(Sender: TObject);
+var
+  i : Integer;
+begin
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+    clbBroadcast.Checked[i] := chkSelectAll.Checked;
+
+  clbBroadcastClickCheck(nil);  // supaya pnlBottomChat ikut diperbarui
 end;
 
 procedure TfrmDisplayArea.lstUserChatDblClick(Sender: TObject);
@@ -2362,16 +2457,24 @@ var
   i : Integer;
   chatTemp : Tchatting;
   flagTemp : Boolean;
-
+  lst : TCustomListBox;
 begin
-  if lstUserChat.ItemIndex = -1 then
+  lst := TCustomListBox(Sender);
+  if lst.ItemIndex = -1 then
     Exit;
 
   ChatPage := 1;
-  FSelectedUserChat := TUserRole(lstUserChat.Items.Objects[lstUserChat.ItemIndex]);
+  FSelectedUserChat := TUserRole(lst.Items.Objects[lst.ItemIndex]);
+  chkSelectAll.Visible := False;
   mmoChat.BringToFront;
   lblNamaChat.Caption := FSelectedUserChat.FData.UserRoleIdentifier + ' - ' + FSelectedUserChat.FSubRoleData.SubRoleIdentifier;
-  pnlBottomChat.Visible := True;
+  pnlFilter.Visible := False;
+  edtChatBox.Clear;
+  if not pnlChatBawah.Visible then
+  begin
+    pnlChatBawah.Top := pnlChatBawah.Parent.ClientHeight;
+    pnlChatBawah.Visible := True;
+  end;
 
   UpdateClientHistoryChat(FSelectedUserChat.FData.UserRoleIndex, simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex);
 
@@ -2505,18 +2608,41 @@ end;
 
 procedure TfrmDisplayArea.btnSendChatClick(Sender: TObject);
 var
-rec : TRecTCPChatting;
-
+  rec : TRecTCPChatting;
+  i : Integer;
 begin
-   rec.OrderID := 0;
-   rec.SenderUserRoleId := simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex;
-   rec.ReceiverUserRoleId := FSelectedUserChat.FData.UserRoleIndex;
-   FillChar(rec.ChatMessage, SizeOf(rec.ChatMessage), 0);
-   rec.ChatMessage := edtChatBox.Text;
-   rec.ChatStatus := 0; {centang1}
+  if Trim(edtChatBox.Text) = '' then
+    Exit;
 
-   simMgrClient.netSend_CmdSendMessage(rec);
-   edtChatBox.Clear;
+  rec.OrderID := 0;
+  rec.SenderUserRoleId := simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex;
+  FillChar(rec.ChatMessage, SizeOf(rec.ChatMessage), 0);
+  rec.ChatMessage := edtChatBox.Text;
+  rec.ChatStatus := 0; {centang1}
+
+  if ChatPage = 2 then
+  begin
+    // broadcast: kirim ke semua yang dicentang
+    for i := 0 to clbBroadcast.Items.Count - 1 do
+    begin
+      if clbBroadcast.Checked[i] then
+      begin
+        rec.ReceiverUserRoleId := TUserRole(clbBroadcast.Items.Objects[i]).FData.UserRoleIndex;
+        simMgrClient.netSend_CmdSendMessage(rec);
+        clbBroadcast.Checked[i] := False;
+      end;
+    end;
+
+    clbBroadcastClickCheck(nil);  // reset Select All dan sembunyikan pnlChatBawah
+  end
+  else
+  begin
+    // chat satu user (seperti kode asli)
+    rec.ReceiverUserRoleId := FSelectedUserChat.FData.UserRoleIndex;
+    simMgrClient.netSend_CmdSendMessage(rec);
+  end;
+
+  edtChatBox.Clear;
 end;
 
 procedure TfrmDisplayArea.UpdateClientChatting;
@@ -2525,16 +2651,19 @@ var
   userRoleTemp : TUserRole;
   chatTemp : Tchatting;
   sumTemp : Integer;
-
+  idx : Integer;
 begin
+  IsiFilter;
   lstUserChat.Items.Clear;
 
-  for i := 0 to SimManager.SimUserRole.UserList.Count - 1 do
+  for i := 0 to simMgrClient.SimUserRole.UserList.Count - 1 do
   begin
     userRoleTemp := simMgrClient.SimUserRole.UserList[i];
     if Assigned(userRoleTemp) then
     begin
-      if (userRoleTemp.isInUse) and (userRoleTemp.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
+      if (userRoleTemp.isInUse) and
+         (userRoleTemp.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) and
+         LolosFilter(userRoleTemp) then
       begin
         sumTemp := 0;
         for j := 0 to SimManager.SimChatting.ChattingList.Count - 1  do
@@ -2557,10 +2686,66 @@ begin
     end;
   end;
 
+  // salin teks (beserta jumlah unread) ke list broadcast
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+  begin
+    idx := lstUserChat.Items.IndexOfObject(clbBroadcast.Items.Objects[i]);
+    if idx >= 0 then
+      clbBroadcast.Items[i] := lstUserChat.Items[idx];
+  end;
+
   // buat testing
-//  {$REGION 'Testing chat diri sendiri'}
-//    lstUserChat.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
-//  {$ENDREGION}
+  // {$REGION 'Testing chat diri sendiri'}
+      lstUserChat.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
+  // {$ENDREGION}
+end;
+
+procedure TfrmDisplayArea.IsiFilter;
+var
+  i : Integer;
+  u : TUserRole;
+  userRole, subRole : string;
+begin
+  userRole := cbbFilterUserRole.Text;
+  subRole := cbbFilterSubRole.Text;
+
+  cbbFilterUserRole.Items.Text := 'All User Role';
+  cbbFilterSubRole.Items.Text := 'All Sub Role';
+
+  for i := 0 to simMgrClient.SimUserRole.UserList.Count - 1 do
+  begin
+    u := simMgrClient.SimUserRole.UserList[i];
+    if Assigned(u) and u.isInUse and
+       (u.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
+    begin
+      if cbbFilterUserRole.Items.IndexOf(u.FData.UserRoleAcronim) < 0 then
+        cbbFilterUserRole.Items.Add(u.FData.UserRoleAcronim);
+      if cbbFilterSubRole.Items.IndexOf(u.FSubRoleData.SubRoleIdentifier) < 0 then
+        cbbFilterSubRole.Items.Add(u.FSubRoleData.SubRoleIdentifier);
+    end;
+  end;
+
+  // kembalikan pilihan; kalau sudah tidak ada, kembali ke "Semua"
+  cbbFilterUserRole.ItemIndex := cbbFilterUserRole.Items.IndexOf(userRole);
+  if cbbFilterUserRole.ItemIndex < 0 then cbbFilterUserRole.ItemIndex := 0;
+
+  cbbFilterSubRole.ItemIndex := cbbFilterSubRole.Items.IndexOf(subRole);
+  if cbbFilterSubRole.ItemIndex < 0 then cbbFilterSubRole.ItemIndex := 0;
+end;
+
+function TfrmDisplayArea.LolosFilter(u: TUserRole): Boolean;
+begin
+  Result := (ChatPage <> 2) or
+    ((cbbFilterUserRole.ItemIndex <= 0) or (cbbFilterUserRole.Text = u.FData.UserRoleAcronim)) and
+    ((cbbFilterSubRole.ItemIndex <= 0) or (cbbFilterSubRole.Text = u.FSubRoleData.SubRoleIdentifier));
+end;
+
+procedure TfrmDisplayArea.cbbFilterChange(Sender: TObject);
+begin
+  if ChatPage = 2 then
+    btnBroadcastClick(nil)
+  else
+    UpdateClientChatting;
 end;
 
 {$ENDREGION}

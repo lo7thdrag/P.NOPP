@@ -41853,7 +41853,7 @@ object frmDisplayArea: TfrmDisplayArea
       TabOrder = 5
     end
     object pnlSparRight: TPanel
-      Left = 1887
+      Left = 1457
       Top = 120
       Width = 30
       Height = 930
@@ -41862,9 +41862,9 @@ object frmDisplayArea: TfrmDisplayArea
       TabOrder = 6
     end
     object pnlRight: TPanel
-      Left = 1887
+      Left = 1487
       Top = 120
-      Width = 0
+      Width = 430
       Height = 930
       Align = alRight
       BevelOuter = bvNone
@@ -41873,7 +41873,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMainOfficeEditor: TPanel
         Left = 0
         Top = 0
-        Width = 0
+        Width = 430
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -43605,7 +43605,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMainChatting: TPanel
         Left = 0
         Top = 0
-        Width = 0
+        Width = 430
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -43613,16 +43613,6 @@ object frmDisplayArea: TfrmDisplayArea
         Color = 15979925
         ParentBackground = False
         TabOrder = 0
-        object pnlSparatorchat: TPanel
-          Left = 8
-          Top = 873
-          Width = 414
-          Height = 15
-          Align = alBottom
-          BevelOuter = bvNone
-          Color = clBackground
-          TabOrder = 1
-        end
         object pnlHeaderChat: TPanel
           Left = 8
           Top = 8
@@ -43632,7 +43622,7 @@ object frmDisplayArea: TfrmDisplayArea
           BevelOuter = bvNone
           Color = 5918252
           ParentBackground = False
-          TabOrder = 3
+          TabOrder = 1
           object btnCloseChat: TSpeedButton
             Tag = 4
             Left = 385
@@ -43717,10 +43707,77 @@ object frmDisplayArea: TfrmDisplayArea
               430F593A07593A07593A07593A07593A07593A07593A07593A07}
             OnClick = btnUserChatClick
           end
-          object Panel2: TPanel
+          object btnBroadcast: TSpeedButton
+            Tag = 2
             Left = 35
             Top = 5
-            Width = 344
+            Width = 24
+            Height = 24
+            Cursor = crHandPoint
+            Flat = True
+            Glyph.Data = {
+              F6060000424DF606000000000000360000002800000018000000180000000100
+              180000000000C0060000120B0000120B00000000000000000000593A07593A07
+              593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07
+              593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07
+              593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07674814896A33654612593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07
+              593A07593A07593A07593A075A3B08D9BB7DFDDF9EF8DA99775823593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07896A33FDDF9EFDDF9EF3D595
+              61420E593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A07D8B97CFD
+              DF9EFDDF9EAD8F55593A07593A07593A07593A07593A07593A07593A07593A07
+              593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              0784652FFDDF9EFDDF9EF7D999664713593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07
+              896B33E4C687D0B275E2C485FDDF9EFDDF9EB8995E593A07593A07593A07593A
+              07593A07593A0765461290723A593A07593A07593A07593A07593A07593A0759
+              3A07593A075A3B08E6C889FDDF9EFDDF9EFDDF9EFDDF9EFDDF9EE1C384C8AA6D
+              BC9E62B29359BB9D62C7A96CDFC182FBDD9CD1B376593A07593A07593A07593A
+              07593A07593A07593A07593A0771521DFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFD
+              DF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9E9B7D44593A07
+              593A07593A07593A07593A07593A07593A07593A076A4B17FBDD9CFDDF9EFDDF
+              9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFC
+              DE9D684915593A0782632DA88A50C7A96CE2C48572531E593A07593A07593A07
+              7D5E28C5A76AF9DB9AFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF
+              9EFDDF9EFDDF9ED4B679593A075B3C09D1B275C2A368A2844B81622C5A3B0859
+              3A07593A07593A07593A07593A076B4C18BA9C60FCDE9DFDDF9EFDDF9EFDDF9E
+              FDDF9EFDDF9EFDDF9EFDDF9EFDDF9EA08148593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A077A5C26E3
+              C486FDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFDDF9EFCDE9D6B4C18593A075B3C09
+              98794182632D634410593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A075F400DBA9C60FDDF9EFDDF9EFDDF9EFDDF9EFDDF9ED9BB7D59
+              3A07593A075E3F0CBFA165E4C687FCDE9DE4C687785923593A07593A07593A07
+              593A07593A07593A07593A07593A07593A07593A079A7B43FADC9BFDDF9EFDDF
+              9EFDDF9EA4864C593A07593A07593A07593A07593A0761420F7E60295F400D59
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07
+              8A6B34F9DB9AFDDF9EFDDF9E71521D593A0760410EDDBF818C6D36593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A078C6D36FBDD9CE1C385593A07593A07593A078F7039
+              F0D292C0A266634410593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07A08249A7894F593A0759
+              3A07593A07593A07684915CBAD70E8CA8B593A07593A07593A07593A07593A07
+              593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A076F501B593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07
+              593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07
+              593A07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A
+              07593A07593A07593A07593A07593A07593A07593A07593A07593A07593A0759
+              3A07593A07593A07593A07593A07593A07593A07593A07593A07}
+            OnClick = btnBroadcastClick
+          end
+          object Panel2: TPanel
+            Left = 70
+            Top = 5
+            Width = 310
             Height = 20
             BevelOuter = bvNone
             Caption = ' '
@@ -43730,7 +43787,7 @@ object frmDisplayArea: TfrmDisplayArea
             object lblNamaChat: TLabel
               Left = 0
               Top = 0
-              Width = 344
+              Width = 310
               Height = 20
               Align = alClient
               Alignment = taCenter
@@ -43750,7 +43807,7 @@ object frmDisplayArea: TfrmDisplayArea
           Left = 8
           Top = 42
           Width = 414
-          Height = 831
+          Height = 809
           Align = alClient
           BevelInner = bvNone
           BevelOuter = bvNone
@@ -43768,7 +43825,68 @@ object frmDisplayArea: TfrmDisplayArea
           Left = 8
           Top = 42
           Width = 414
-          Height = 831
+          Height = 809
+          Align = alClient
+          BevelInner = bvNone
+          BevelOuter = bvNone
+          BorderStyle = bsNone
+          Color = 3023637
+          Font.Charset = ANSI_CHARSET
+          Font.Color = 15979925
+          Font.Height = -16
+          Font.Name = 'Jefferies'
+          Font.Style = []
+          ItemHeight = 17
+          ParentFont = False
+          TabOrder = 2
+          OnDblClick = lstUserChatDblClick
+        end
+        object pnlFilter: TPanel
+          Left = 8
+          Top = 851
+          Width = 414
+          Height = 21
+          Align = alBottom
+          BevelOuter = bvNone
+          Color = clBackground
+          TabOrder = 3
+          object cbbFilterUserRole: TComboBox
+            Left = 124
+            Top = 0
+            Width = 145
+            Height = 21
+            Align = alRight
+            Style = csDropDownList
+            TabOrder = 0
+            OnChange = cbbFilterChange
+          end
+          object cbbFilterSubRole: TComboBox
+            Left = 269
+            Top = 0
+            Width = 145
+            Height = 21
+            Align = alRight
+            Style = csDropDownList
+            TabOrder = 1
+            OnChange = cbbFilterChange
+          end
+          object chkSelectAll: TCheckBox
+            Left = 0
+            Top = 0
+            Width = 62
+            Height = 21
+            Align = alLeft
+            Caption = 'Select All'
+            TabOrder = 2
+            OnClick = chkSelectAllClick
+          end
+        end
+        object clbBroadcast: TCheckListBox
+          Left = 8
+          Top = 42
+          Width = 414
+          Height = 809
+          OnClickCheck = clbBroadcastClickCheck
           Align = alClient
           BevelInner = bvNone
           BevelOuter = bvNone
@@ -43784,38 +43902,57 @@ object frmDisplayArea: TfrmDisplayArea
           TabOrder = 4
           OnDblClick = lstUserChatDblClick
         end
-        object pnlBottomChat: TPanel
+        object pnlChatBawah: TPanel
           Left = 8
-          Top = 888
+          Top = 872
           Width = 414
-          Height = 34
+          Height = 50
           Align = alBottom
           BevelOuter = bvNone
-          Color = clBackground
-          TabOrder = 2
-          Visible = False
-          object edtChatBox: TEdit
+          ParentColor = True
+          TabOrder = 5
+          object pnlBottomChat: TPanel
             Left = 0
-            Top = 4
-            Width = 359
-            Height = 24
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -13
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 0
-            OnKeyPress = edtChatBoxKeyPress
-          end
-          object btnSendChat: TButton
-            Left = 365
-            Top = 1
-            Width = 49
+            Top = 20
+            Width = 414
             Height = 30
-            Caption = 'Send'
+            Align = alBottom
+            BevelOuter = bvNone
+            Color = clBackground
+            TabOrder = 0
+            object edtChatBox: TEdit
+              Left = 0
+              Top = 4
+              Width = 359
+              Height = 24
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -13
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              OnKeyPress = edtChatBoxKeyPress
+            end
+            object btnSendChat: TButton
+              Left = 365
+              Top = 1
+              Width = 49
+              Height = 30
+              Caption = 'Send'
+              TabOrder = 1
+              OnClick = btnSendChatClick
+            end
+          end
+          object pnlSparatorchat: TPanel
+            Left = 0
+            Top = 0
+            Width = 414
+            Height = 20
+            Align = alClient
+            BevelOuter = bvNone
+            Color = clBackground
             TabOrder = 1
-            OnClick = btnSendChatClick
           end
         end
       end
@@ -45909,7 +46046,7 @@ object frmDisplayArea: TfrmDisplayArea
     object pnlCenter: TPanel
       Left = 280
       Top = 120
-      Width = 1607
+      Width = 1177
       Height = 930
       Align = alClient
       BevelOuter = bvNone
@@ -45917,7 +46054,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMenejemenAsset: TPanel
         Left = 0
         Top = 0
-        Width = 1607
+        Width = 1177
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -45925,7 +46062,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlHeaderAsset: TPanel
           Left = 0
           Top = 0
-          Width = 1607
+          Width = 1177
           Height = 60
           Align = alTop
           BevelOuter = bvNone
@@ -45934,7 +46071,7 @@ object frmDisplayArea: TfrmDisplayArea
             Tag = 1
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 60
             Align = alClient
             AutoSize = False
@@ -45953,13 +46090,13 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlCariAsset: TPanel
           Left = 0
           Top = 60
-          Width = 1607
+          Width = 1177
           Height = 63
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 1
           DesignSize = (
-            1607
+            1177
             63)
           object Label19: TLabel
             Left = -1
@@ -46030,7 +46167,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnKeyPress = editSearchKeyPressAsset
           end
           object btnAddAsset: TRzBmpButton
-            Left = 1232
+            Left = 802
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -46731,7 +46868,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnAddAssetClick
           end
           object btnEditAsset: TRzBmpButton
-            Left = 1357
+            Left = 927
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -47432,7 +47569,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnEditAssetClick
           end
           object btnDeleteAsset: TRzBmpButton
-            Left = 1482
+            Left = 1052
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -48187,7 +48324,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMenejemenReferensi: TPanel
         Left = 0
         Top = 0
-        Width = 1607
+        Width = 1177
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -48195,13 +48332,13 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlCariReferensi: TPanel
           Left = 0
           Top = 60
-          Width = 1607
+          Width = 1177
           Height = 63
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
           DesignSize = (
-            1607
+            1177
             63)
           object Label4: TLabel
             Left = 0
@@ -48260,7 +48397,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnKeyPress = edtSearchKeyPressReferensi
           end
           object btnUploadReferensi: TRzBmpButton
-            Left = 1357
+            Left = 927
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -48962,7 +49099,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnUploadReferensiClick
           end
           object btnDownloadReferensi: TRzBmpButton
-            Left = 1486
+            Left = 1056
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -49664,7 +49801,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnDownloadReferensiClick
           end
           object btnDeleteReferensi: TRzBmpButton
-            Left = 1229
+            Left = 799
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -50369,7 +50506,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlListReferensi: TPanel
           Left = 0
           Top = 123
-          Width = 1607
+          Width = 1177
           Height = 807
           Align = alClient
           BevelOuter = bvNone
@@ -50377,7 +50514,7 @@ object frmDisplayArea: TfrmDisplayArea
           object lvReferensi: TListView
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 807
             Align = alClient
             BevelInner = bvNone
@@ -50423,7 +50560,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlHeaderReferensi: TPanel
           Left = 0
           Top = 0
-          Width = 1607
+          Width = 1177
           Height = 60
           Align = alTop
           BevelOuter = bvNone
@@ -50432,7 +50569,7 @@ object frmDisplayArea: TfrmDisplayArea
             Tag = 1
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 60
             Align = alClient
             AutoSize = False
@@ -50452,7 +50589,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMenejemenPengguna: TPanel
         Left = 0
         Top = 0
-        Width = 1607
+        Width = 1177
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -50460,13 +50597,13 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlCariPengguna: TPanel
           Left = 0
           Top = 60
-          Width = 1607
+          Width = 1177
           Height = 63
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
           DesignSize = (
-            1607
+            1177
             63)
           object lblsearch: TLabel
             Left = 0
@@ -50538,7 +50675,7 @@ object frmDisplayArea: TfrmDisplayArea
               'User Role')
           end
           object btnAddUser: TRzBmpButton
-            Left = 1232
+            Left = 802
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -51239,7 +51376,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnAddClick
           end
           object btnEditUser: TRzBmpButton
-            Left = 1357
+            Left = 927
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -51940,7 +52077,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnEditClick
           end
           object btnDeleteUser: TRzBmpButton
-            Left = 1482
+            Left = 1052
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -52644,7 +52781,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlListPengguna: TPanel
           Left = 0
           Top = 123
-          Width = 1607
+          Width = 1177
           Height = 807
           Align = alClient
           BevelOuter = bvNone
@@ -52652,7 +52789,7 @@ object frmDisplayArea: TfrmDisplayArea
           object lvUserRole: TListView
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 807
             Align = alClient
             BevelInner = bvNone
@@ -52662,6 +52799,8 @@ object frmDisplayArea: TfrmDisplayArea
               item
                 AutoSize = True
                 Caption = 'No'
+                WidthType = (
+                  -393)
               end
               item
                 Caption = 'User Role'
@@ -52708,7 +52847,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlHeaderPengguna: TPanel
           Left = 0
           Top = 0
-          Width = 1607
+          Width = 1177
           Height = 60
           Align = alTop
           BevelOuter = bvNone
@@ -52717,7 +52856,7 @@ object frmDisplayArea: TfrmDisplayArea
             Tag = 1
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 60
             Align = alClient
             AutoSize = False
@@ -52737,7 +52876,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMainCenter: TPanel
         Left = 0
         Top = 0
-        Width = 1607
+        Width = 1177
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -52747,7 +52886,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMenejemenPeta: TPanel
         Left = 0
         Top = 0
-        Width = 1607
+        Width = 1177
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -52755,13 +52894,13 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlCariPeta: TPanel
           Left = 0
           Top = 60
-          Width = 1607
+          Width = 1177
           Height = 63
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
           DesignSize = (
-            1607
+            1177
             63)
           object Label9: TLabel
             Left = 0
@@ -52795,7 +52934,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnKeyPress = edtSearchMapKeyPress
           end
           object btnAdd: TRzBmpButton
-            Left = 1110
+            Left = 680
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -53496,7 +53635,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnAddMapClick
           end
           object btnEdit: TRzBmpButton
-            Left = 1235
+            Left = 805
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -54197,7 +54336,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnEditMapClick
           end
           object btnPreview: TRzBmpButton
-            Left = 1360
+            Left = 930
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -54898,7 +55037,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnPreviewClick
           end
           object btnDeleteMap: TRzBmpButton
-            Left = 1485
+            Left = 1055
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -55602,7 +55741,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlListPeta: TPanel
           Left = 0
           Top = 123
-          Width = 1607
+          Width = 1177
           Height = 807
           Align = alClient
           BevelOuter = bvNone
@@ -55610,7 +55749,7 @@ object frmDisplayArea: TfrmDisplayArea
           object lvGameArea: TListView
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 807
             Align = alClient
             BevelInner = bvNone
@@ -55641,7 +55780,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlHeaderPeta: TPanel
           Left = 0
           Top = 0
-          Width = 1607
+          Width = 1177
           Height = 60
           Align = alTop
           BevelOuter = bvNone
@@ -55650,7 +55789,7 @@ object frmDisplayArea: TfrmDisplayArea
             Tag = 1
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 60
             Align = alClient
             AutoSize = False
@@ -55670,7 +55809,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMenejemenSimbolTaktis: TPanel
         Left = 0
         Top = 0
-        Width = 1607
+        Width = 1177
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -55678,13 +55817,13 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlCariSimbolTaktis: TPanel
           Left = 0
           Top = 60
-          Width = 1607
+          Width = 1177
           Height = 63
           Align = alTop
           BevelOuter = bvNone
           TabOrder = 0
           DesignSize = (
-            1607
+            1177
             63)
           object Label10: TLabel
             Left = 0
@@ -55755,7 +55894,7 @@ object frmDisplayArea: TfrmDisplayArea
               'CATEGORY')
           end
           object btnAddTacticalSymbol: TRzBmpButton
-            Left = 1112
+            Left = 682
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -56801,7 +56940,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnAddTacticalSymbolClick
           end
           object btnEditTacticalSymbol: TRzBmpButton
-            Left = 1237
+            Left = 807
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -57502,7 +57641,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnEditTacticalSymbolClick
           end
           object btnDownloadTacticalSymbol: TRzBmpButton
-            Left = 1362
+            Left = 932
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -58203,7 +58342,7 @@ object frmDisplayArea: TfrmDisplayArea
             OnClick = btnUnduhClick
           end
           object btnDeleteTacticalSymbol: TRzBmpButton
-            Left = 1487
+            Left = 1057
             Top = 24
             Width = 121
             Cursor = crHandPoint
@@ -58907,7 +59046,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlHeaderSimbolTaktis: TPanel
           Left = 0
           Top = 0
-          Width = 1607
+          Width = 1177
           Height = 60
           Align = alTop
           BevelOuter = bvNone
@@ -58916,7 +59055,7 @@ object frmDisplayArea: TfrmDisplayArea
             Tag = 1
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 60
             Align = alClient
             AutoSize = False
@@ -58935,7 +59074,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlListSImbolTaktis: TPanel
           Left = 0
           Top = 123
-          Width = 1188
+          Width = 758
           Height = 807
           Align = alClient
           BevelOuter = bvNone
@@ -58943,7 +59082,7 @@ object frmDisplayArea: TfrmDisplayArea
           object lvTacticalSymbol: TListView
             Left = 0
             Top = 0
-            Width = 1188
+            Width = 758
             Height = 807
             Align = alClient
             BevelInner = bvNone
@@ -58982,7 +59121,7 @@ object frmDisplayArea: TfrmDisplayArea
           end
         end
         object pnlRightTactical: TPanel
-          Left = 1198
+          Left = 768
           Top = 123
           Width = 409
           Height = 807
@@ -61533,7 +61672,7 @@ object frmDisplayArea: TfrmDisplayArea
           end
         end
         object pnlSparatorTacticalSymbol: TPanel
-          Left = 1188
+          Left = 758
           Top = 123
           Width = 10
           Height = 807
@@ -61545,7 +61684,7 @@ object frmDisplayArea: TfrmDisplayArea
       object pnlMenejemenBeranda: TPanel
         Left = 0
         Top = 0
-        Width = 1607
+        Width = 1177
         Height = 930
         Align = alClient
         BevelOuter = bvNone
@@ -63951,7 +64090,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlMdmTools: TPanel
           Left = 1130
           Top = 60
-          Width = 477
+          Width = 47
           Height = 870
           Align = alClient
           BevelOuter = bvNone
@@ -64109,7 +64248,7 @@ object frmDisplayArea: TfrmDisplayArea
           object AdvWatch1: TAdvWatch
             Left = 20
             Top = 300
-            Width = 437
+            Width = 7
             Height = 250
             Align = alTop
             Appearance.AMPMFont.Charset = ANSI_CHARSET
@@ -64137,7 +64276,7 @@ object frmDisplayArea: TfrmDisplayArea
           object CalendarView1: TCalendarView
             Left = 20
             Top = 20
-            Width = 437
+            Width = 7
             Height = 250
             Align = alTop
             BorderColor = clWhite
@@ -64164,7 +64303,7 @@ object frmDisplayArea: TfrmDisplayArea
           object Panel22: TPanel
             Left = 20
             Top = 270
-            Width = 437
+            Width = 7
             Height = 30
             Align = alTop
             BevelOuter = bvNone
@@ -64173,7 +64312,7 @@ object frmDisplayArea: TfrmDisplayArea
           object Panel23: TPanel
             Left = 20
             Top = 550
-            Width = 437
+            Width = 7
             Height = 30
             Align = alTop
             BevelOuter = bvNone
@@ -64223,7 +64362,7 @@ object frmDisplayArea: TfrmDisplayArea
         object pnlHeaderBeranda: TPanel
           Left = 0
           Top = 0
-          Width = 1607
+          Width = 1177
           Height = 60
           Align = alTop
           BevelOuter = bvNone
@@ -64232,7 +64371,7 @@ object frmDisplayArea: TfrmDisplayArea
             Tag = 1
             Left = 0
             Top = 0
-            Width = 1607
+            Width = 1177
             Height = 60
             Align = alClient
             AutoSize = False

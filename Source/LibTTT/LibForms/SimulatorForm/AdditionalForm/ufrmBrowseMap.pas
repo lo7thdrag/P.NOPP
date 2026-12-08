@@ -246,25 +246,25 @@ var
   i : Integer;
   keyword : string;
 begin
-  if Key <> #13 then Exit;
-  Key := #0;   // hilangkan bunyi "beep" saat Enter
-
   keyword := Trim(edtSearch.Text);
 
-  lstGSTGame.Items.BeginUpdate;
-  try
-    lstGSTGame.Items.Clear;
+  if Key = #13 then
+  begin
+    lstGSTGame.Items.BeginUpdate;
+    try
+      lstGSTGame.Items.Clear;
 
-    if keyword = '' then
-      lstGSTGame.Items.AddStrings(FAllMaps)
-    else
-    begin
-      for i := 0 to FAllMaps.Count - 1 do
-        if ContainsText(FAllMaps[i], keyword) then   // tidak peka huruf besar/kecil
-          lstGSTGame.Items.Add(FAllMaps[i]);
-    end;
-  finally
+      if keyword = '' then
+        lstGSTGame.Items.AddStrings(FAllMaps)
+      else
+      begin
+        for i := 0 to FAllMaps.Count - 1 do
+          if ContainsText(FAllMaps[i], keyword) then   // tidak peka huruf besar/kecil
+            lstGSTGame.Items.Add(FAllMaps[i]);
+      end;
+    finally
     lstGSTGame.Items.EndUpdate;
+    end;
   end;
 
   UpdateListScrollWidth;
