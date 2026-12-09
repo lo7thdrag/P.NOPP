@@ -161,6 +161,7 @@ begin
   pnlSendTo.Visible := False;
   pnlBroadcast.Visible := True;
   pnlFileName.Top := 248;
+  edtTelegramFileName.Text := '';
 
   if Sender <> nil then
   begin
@@ -496,6 +497,8 @@ begin
   pnlSendTo.Visible := True;
   pnlBroadcast.Visible := False;
   pnlFileName.Top := 123;
+  cbbxTo.Text := '';
+  edtTelegramFileName.Text := '';
 end;
 
 procedure TfrmTelegram.cbbFilterUserRoleChange(Sender: TObject);
@@ -971,8 +974,7 @@ begin
           telegramTemp := SimManager.SimTelegram.TelegramList.Items[j];
 
           if (telegramTemp.IdUserRoleSendingTelegram = userRoleTemp.FData.UserRoleIndex) and
-             (telegramTemp.IdUserRoleReceiveTelegram = simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) and
-             (telegramTemp.TelegramStatus <> 2) then
+             (telegramTemp.IdUserRoleReceiveTelegram = simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
           begin
             sumTemp := sumTemp + 1;
           end;

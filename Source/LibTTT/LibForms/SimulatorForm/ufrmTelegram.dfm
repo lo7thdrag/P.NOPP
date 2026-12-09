@@ -1708,95 +1708,6 @@ object frmTelegram: TfrmTelegram
             OnClick = btnKirimClick
           end
         end
-        object pnlBroadcast: TPanel
-          Left = 2
-          Top = 39
-          Width = 427
-          Height = 206
-          BevelOuter = bvNone
-          Color = 3023637
-          ParentBackground = False
-          TabOrder = 3
-          Visible = False
-          object Label2: TLabel
-            Tag = 3
-            Left = 0
-            Top = 13
-            Width = 96
-            Height = 22
-            Cursor = crHandPoint
-            Caption = 'Send To'#9'  : '
-            Font.Charset = ANSI_CHARSET
-            Font.Color = 12826787
-            Font.Height = -20
-            Font.Name = 'Jefferies'
-            Font.Style = []
-            ParentFont = False
-          end
-          object clbBroadcast: TCheckListBox
-            Left = 0
-            Top = 38
-            Width = 422
-            Height = 137
-            OnClickCheck = clbBroadcastClickCheck
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BorderStyle = bsNone
-            Color = 5981737
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clWhite
-            Font.Height = -16
-            Font.Name = 'Jefferies'
-            Font.Style = []
-            ItemHeight = 17
-            ParentFont = False
-            TabOrder = 0
-          end
-          object pnlFilter: TPanel
-            Left = 0
-            Top = 175
-            Width = 422
-            Height = 21
-            BevelOuter = bvNone
-            Color = 15979925
-            ParentBackground = False
-            TabOrder = 1
-            object chkSelectAll: TCheckBox
-              Left = 0
-              Top = 0
-              Width = 75
-              Height = 21
-              Align = alLeft
-              Caption = 'Select All'
-              Color = 15979925
-              ParentColor = False
-              TabOrder = 0
-              OnClick = chkSelectAllClick
-              ExplicitLeft = 7
-              ExplicitHeight = 22
-            end
-            object cbbFilterUserRole: TComboBox
-              Left = 132
-              Top = 0
-              Width = 145
-              Height = 21
-              Align = alRight
-              Style = csDropDownList
-              TabOrder = 1
-              OnChange = cbbFilterUserRoleChange
-            end
-            object cbbFilterSubRole: TComboBox
-              Left = 277
-              Top = 0
-              Width = 145
-              Height = 21
-              Align = alRight
-              Style = csDropDownList
-              TabOrder = 2
-              OnChange = cbbFilterUserRoleChange
-            end
-          end
-        end
         object pnlFileName: TPanel
           Left = 2
           Top = 110
@@ -2442,6 +2353,95 @@ object frmTelegram: TfrmTelegram
             TabOrder = 0
             OnDropDown = cbbxToDropDown
             OnSelect = cbbxToSelect
+          end
+        end
+        object pnlBroadcast: TPanel
+          Left = 2
+          Top = 39
+          Width = 427
+          Height = 206
+          BevelOuter = bvNone
+          Color = 3023637
+          ParentBackground = False
+          TabOrder = 3
+          Visible = False
+          object Label2: TLabel
+            Tag = 3
+            Left = 0
+            Top = 13
+            Width = 96
+            Height = 22
+            Cursor = crHandPoint
+            Caption = 'Send To'#9'  : '
+            Font.Charset = ANSI_CHARSET
+            Font.Color = 12826787
+            Font.Height = -20
+            Font.Name = 'Jefferies'
+            Font.Style = []
+            ParentFont = False
+          end
+          object clbBroadcast: TCheckListBox
+            Left = 0
+            Top = 38
+            Width = 422
+            Height = 137
+            OnClickCheck = clbBroadcastClickCheck
+            BevelInner = bvNone
+            BevelOuter = bvNone
+            BorderStyle = bsNone
+            Color = 5981737
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clWhite
+            Font.Height = -16
+            Font.Name = 'Jefferies'
+            Font.Style = []
+            ItemHeight = 17
+            ParentFont = False
+            TabOrder = 0
+          end
+          object pnlFilter: TPanel
+            Left = 0
+            Top = 175
+            Width = 422
+            Height = 21
+            BevelOuter = bvNone
+            Color = 15979925
+            ParentBackground = False
+            TabOrder = 1
+            object chkSelectAll: TCheckBox
+              Left = 0
+              Top = 0
+              Width = 75
+              Height = 21
+              Align = alLeft
+              Caption = 'Select All'
+              Color = 15979925
+              ParentColor = False
+              TabOrder = 0
+              OnClick = chkSelectAllClick
+              ExplicitLeft = 7
+              ExplicitHeight = 22
+            end
+            object cbbFilterUserRole: TComboBox
+              Left = 132
+              Top = 0
+              Width = 145
+              Height = 21
+              Align = alRight
+              Style = csDropDownList
+              TabOrder = 1
+              OnChange = cbbFilterUserRoleChange
+            end
+            object cbbFilterSubRole: TComboBox
+              Left = 277
+              Top = 0
+              Width = 145
+              Height = 21
+              Align = alRight
+              Style = csDropDownList
+              TabOrder = 2
+              OnChange = cbbFilterUserRoleChange
+            end
           end
         end
       end
