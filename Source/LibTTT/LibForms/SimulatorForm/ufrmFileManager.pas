@@ -6,7 +6,8 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, System.IOUtils,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, ImageButton, Vcl.ExtCtrls, uClassData, uT3SimManager, uSimMgr_Client,
 
-  uRecordData, uLibSetting, AdvGroupBox, Vcl.ComCtrls, Winapi.ShellAPI;
+  uRecordData, uLibSetting, AdvGroupBox, Vcl.ComCtrls, Winapi.ShellAPI,
+  Vcl.CheckLst, Vcl.Buttons;
 
 type
   TfrmFileManager = class(TForm)
@@ -49,6 +50,15 @@ type
     imgOpenSent: TImageButton;
     lblOpenSent: TLabel;
     lvSent: TListView;
+    pnlBroadcast: TPanel;
+    pnlButton: TPanel;
+    btnBroadcast: TSpeedButton;
+    btnUserChat: TSpeedButton;
+    clbBroadcast: TCheckListBox;
+    pnlFilter: TPanel;
+    cbbFilterUserRole: TComboBox;
+    cbbFilterSubRole: TComboBox;
+    chkSelectAll: TCheckBox;
     procedure cbbxShareToDropDown(Sender: TObject);
     procedure cbbxShareToSelect(Sender: TObject);
     procedure imgbtnChooseFileClick(Sender: TObject);
@@ -64,6 +74,11 @@ type
     procedure lblOpenInboxClick(Sender: TObject);
     procedure lblOpenSentClick(Sender: TObject);
     procedure btnCloseInboxClick(Sender: TObject);
+    procedure btnBroadcastClick(Sender: TObject);
+    procedure btnUserChatClick(Sender: TObject);
+    procedure cbbFilterChange(Sender: TObject);
+    procedure chkSelectAllClick(Sender: TObject);
+    procedure clbBroadcastClickCheck(Sender: TObject);
   private
     FSelectedInboxFileTransfer : TFileTransfer;
     FSelectedSentFileTransfer : TFileTransfer;
@@ -85,6 +100,11 @@ type
     SourceFile, DestFolder, DestFile, FileName: string;
     FSelectedUserFileTransfer : TUserRole;
     FSelectedFileTransfer : TFileTransfer;
+
+    procedure IsiFilter;
+    function LolosFilter(u: TUserRole): Boolean;
+    procedure IsiDaftarBroadcast;
+
   public
     { Public declarations }
     SelectedUserRoleIP : string;
@@ -111,6 +131,105 @@ implementation
 
 { TFileManager }
 
+procedure TfrmFileManager.btnBroadcastClick(Sender: TObject);
+begin
+  pnlBroadcast.Visible := True;
+  cbbxShareTo.Visible := False;
+  pnlShare.Left := 14;
+  lblNamaFile.Top := 207;
+  lstbxFileShareName.Top := 233;
+  pnlChooseFile.Top := 269;
+
+  IsiFilter;
+  IsiDaftarBroadcast;
+end;
+
+procedure TfrmFileManager.IsiFilter;
+var
+  i : Integer;
+  u : TUserRole;
+begin
+  cbbFilterUserRole.Items.Text := 'All User Role';
+  cbbFilterSubRole.Items.Text := 'All Sub Role';
+
+  for i := 0 to simMgrClient.SimUserRole.UserList.Count - 1 do
+  begin
+    u := simMgrClient.SimUserRole.UserList[i];
+    if Assigned(u) and u.isInUse and
+       (u.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
+    begin
+      if cbbFilterUserRole.Items.IndexOf(u.FData.UserRoleAcronim) < 0 then
+        cbbFilterUserRole.Items.Add(u.FData.UserRoleAcronim);
+      if cbbFilterSubRole.Items.IndexOf(u.FSubRoleData.SubRoleIdentifier) < 0 then
+        cbbFilterSubRole.Items.Add(u.FSubRoleData.SubRoleIdentifier);
+    end;
+  end;
+
+  cbbFilterUserRole.ItemIndex := 0;
+  cbbFilterSubRole.ItemIndex := 0;
+end;
+
+function TfrmFileManager.LolosFilter(u: TUserRole): Boolean;
+begin
+  Result :=
+    ((cbbFilterUserRole.ItemIndex <= 0) or (cbbFilterUserRole.Text = u.FData.UserRoleAcronim)) and
+    ((cbbFilterSubRole.ItemIndex <= 0) or (cbbFilterSubRole.Text = u.FSubRoleData.SubRoleIdentifier));
+end;
+
+procedure TfrmFileManager.cbbFilterChange(Sender: TObject);
+begin
+  IsiDaftarBroadcast;
+end;
+
+procedure TfrmFileManager.IsiDaftarBroadcast;
+var
+  i : Integer;
+  u : TUserRole;
+begin
+  chkSelectAll.Checked := False;
+  clbBroadcast.Items.Clear;
+
+  for i := 0 to simMgrClient.SimUserRole.UserList.Count - 1 do
+  begin
+    u := simMgrClient.SimUserRole.UserList[i];
+    if Assigned(u) and u.isInUse and
+       (u.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) and
+       LolosFilter(u) then
+      clbBroadcast.Items.AddObject(
+        u.FData.UserRoleAcronim + ' - ' + u.FSubRoleData.SubRoleIdentifier, u);
+  end;
+end;
+
+procedure TfrmFileManager.chkSelectAllClick(Sender: TObject);
+var
+  i : Integer;
+begin
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+    clbBroadcast.Checked[i] := chkSelectAll.Checked;
+end;
+
+procedure TfrmFileManager.clbBroadcastClickCheck(Sender: TObject);
+var
+  i : Integer;
+  semua : Boolean;
+begin
+  semua := clbBroadcast.Items.Count > 0;
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+    if not clbBroadcast.Checked[i] then
+    begin
+      semua := False;
+      Break;
+    end;
+
+  // lepas event dulu supaya tidak memicu chkSelectAllClick
+  chkSelectAll.OnClick := nil;
+  try
+    chkSelectAll.Checked := semua;
+  finally
+    chkSelectAll.OnClick := chkSelectAllClick;
+  end;
+end;
+
 procedure TfrmFileManager.btnCloseInboxClick(Sender: TObject);
 begin
   ipFileTransferSentTo := '';
@@ -119,6 +238,16 @@ begin
   SetLength(fileNameArray,0);
   SetLength(pathFileArray,0);
   frmFileManager.Width := 217;
+end;
+
+procedure TfrmFileManager.btnUserChatClick(Sender: TObject);
+begin
+  pnlBroadcast.Visible := False;
+  cbbxShareTo.Visible := True;
+  pnlShare.Left := 180;
+  lblNamaFile.Top := 134;
+  lstbxFileShareName.Top := 160;
+  pnlChooseFile.Top := 196;
 end;
 
 procedure TfrmFileManager.cbbxShareToDropDown(Sender: TObject);
@@ -149,12 +278,12 @@ procedure TfrmFileManager.imgbtnChooseFileClick(Sender: TObject);
 {$REGION ' CAECILIA '}
 var
   OpenDialog   : TOpenDialog;
-  i            : Integer;
-  FileTransferPath : string;
+  //i            : Integer;
+  //FileTransferPath : string;
 
-  ReceiverID, SenderFolderName, DateTimeNowTemp, SentPath : string;
+  //ReceiverID, SenderFolderName, DateTimeNowTemp, SentPath : string;
 begin
-    if cbbxShareTo.ItemIndex = -1 then
+    {if cbbxShareTo.ItemIndex = -1 then
   begin
     ShowMessage('Choose who you want to share file to!');
     Exit;
@@ -204,8 +333,25 @@ begin
     OpenDialog.Free;
   end;
 
-//  UpdateFilenameComboBox;
+//  UpdateFilenameComboBox;}
+
+   OpenDialog := TOpenDialog.Create(Self);
+  try
+    OpenDialog.Filter := 'All Files (*.*)|*.*';
+
+    if OpenDialog.Execute then
+    begin
+      SourceFile := OpenDialog.FileName;
+      FileName := ExtractFileName(SourceFile);
+      lstbxFileShareName.Text := FileName;
+    end;
+  finally
+    OpenDialog.Free;
+  end;
+
 end;
+
+
 {$ENDREGION}
 {$REGION ' DENTA '}
 //var
@@ -253,7 +399,9 @@ end;
 procedure TfrmFileManager.imgbtnShareClick(Sender: TObject);
 var
   rec : TRecTCPFileTransfer;
-  TargetDir: string;
+  penerima : TList;
+  i : Integer;
+  //TargetDir: string;
 //  rec : TRecTCPFileSharing;
 //
 //  userRoleTemp : TUserRole;
@@ -267,12 +415,11 @@ var
 //  ChunkNo   : Integer;
 //  FileSize  : Int64;
 //
-//  i : Integer;
 begin
   {$REGION ' CICIL CANTIK '}
 
   {$REGION ' Send File '}
-  if CopyFile(PChar(SourceFile), PChar(DestFile), False) then
+  {if CopyFile(PChar(SourceFile), PChar(DestFile), False) then
   begin
     FillChar(rec, SizeOf(rec), 0);
 
@@ -281,20 +428,76 @@ begin
     rec.ReceiverUserRoleId := FSelectedUserFileTransfer.FData.UserRoleIndex;
     rec.FileTransferAddres := DestFolder;
     rec.FileTransferMessage := FileName;
-    rec.FileTransferStatus := 0; { centang 1 }
+    rec.FileTransferStatus := 0;  //centang 1
 
     simMgrClient.netSend_CmdSendFileTransfer(rec);
     lstbxFileShareName.Text := '';
     {$ENDREGION}
 
-    ShowMessage('File berhasil dikirim ');
+    {ShowMessage('File berhasil dikirim ');
   end
   else
   begin
     ShowMessage('Gagal menyalin file. Kode error Windows: ' + IntToStr(GetLastError));
-  end;
+  end;}
 
   {$ENDREGION}
+
+  penerima := TList.Create;
+  try
+    if pnlBroadcast.Visible then
+    begin
+      for i := 0 to clbBroadcast.Items.Count - 1 do
+        if clbBroadcast.Checked[i] then
+          penerima.Add(clbBroadcast.Items.Objects[i]);
+    end
+    else if cbbxShareTo.ItemIndex >= 0 then
+      penerima.Add(cbbxShareTo.Items.Objects[cbbxShareTo.ItemIndex]);
+
+    if penerima.Count = 0 then
+    begin
+      ShowMessage('Pilih penerima terlebih dahulu');
+      Exit;
+    end;
+
+    if (lstbxFileShareName.Text = '') or not FileExists(SourceFile) then
+    begin
+      ShowMessage('Pilih file terlebih dahulu');
+      Exit;
+    end;
+
+    // file cukup disalin sekali untuk semua penerima
+    DestFolder := IncludeTrailingPathDelimiter(vGameDataSetting.FileTransfer) +
+      simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim + '-' +
+      simMgrClient.MyConsoleData.UserRoleData.FSubRoleData.SubRoleIdentifier + '\' +
+      FormatDateTime('dd-mm-yy_hh;nn;ss', Now);
+    ForceDirectories(DestFolder);
+    DestFile := DestFolder + '\' + FileName;
+
+    if not CopyFile(PChar(SourceFile), PChar(DestFile), False) then
+    begin
+      ShowMessage('Gagal menyalin file. Kode error Windows: ' + IntToStr(GetLastError));
+      Exit;
+    end;
+
+    for i := 0 to penerima.Count - 1 do
+    begin
+      FillChar(rec, SizeOf(rec), 0);
+      rec.OrderID := SEND_FILE_TRANSFER;
+      rec.SenderUserRoleId := simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex;
+      rec.ReceiverUserRoleId := TUserRole(penerima[i]).FData.UserRoleIndex;
+      rec.FileTransferAddres := DestFolder;
+      rec.FileTransferMessage := FileName;
+      rec.FileTransferStatus := 0;
+      simMgrClient.netSend_CmdSendFileTransfer(rec);
+    end;
+
+    lstbxFileShareName.Text := '';
+    SourceFile := '';
+    ShowMessage('File berhasil dikirim ke ' + IntToStr(penerima.Count) + ' penerima');
+  finally
+    penerima.Free;
+  end;
 
   {$ENDREGION}
   {$REGION ' DENTA '}
@@ -516,6 +719,7 @@ begin
   cbbxShareTo.ItemIndex := -1;
   ipFileTransferSentTo := '';
   frmFileManager.Width := 672;
+  btnUserChatClick(nil);
 end;
 
 procedure TfrmFileManager.lvInboxSelectItem(Sender: TObject; Item: TListItem;
@@ -622,12 +826,12 @@ begin
 
     li := lvSent.Items.Add;
 
-    userTemp := SimManager.SimUserRole.getUserRoleByID(FileTransferTemp.IdUserRoleSendingFileTransfer);
+    userTemp := SimManager.SimUserRole.getUserRoleByID(FileTransferTemp.IdUserRoleReceiveFileTransfer);
 
     if Assigned(userTemp) then
       li.Caption := userTemp.FData.UserRoleIdentifier
     else
-      li.Caption := FileTransferTemp.IdUserRoleSendingFileTransfer.ToString;
+      li.Caption := FileTransferTemp.IdUserRoleReceiveFileTransfer.ToString;
 
     li.SubItems.Add(FileTransferTemp.FileTransferMessage);
 
