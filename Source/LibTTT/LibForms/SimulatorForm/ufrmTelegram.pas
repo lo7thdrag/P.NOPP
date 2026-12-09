@@ -8,7 +8,7 @@ uses
   Vcl.ExtCtrls, Vcl.Buttons, ImageButton, Vcl.ComCtrls, Vcl.Imaging.jpeg, uSimMgr_Client, uClassData, uT3SimManager, uRecordData, uLibSetting,
   AdvGroupBox, ufrmFileManager, System.Types,
 
-  ufPopChat;
+  ufPopChat, Vcl.CheckLst;
 
 type
   TfrmTelegram = class(TForm)
@@ -21,8 +21,6 @@ type
     pnlTelegramMasuk: TPanel;
     pnlDraft: TPanel;
     pnlTelegramTerkirim: TPanel;
-    lblTo: TLabel;
-    cbbxTo: TComboBox;
     lblTelegram: TLabel;
     pnlSendTelegram: TPanel;
     ImgBtnTelegramMasuk: TImageButton;
@@ -35,13 +33,9 @@ type
     lblBuatTelegramRahasia: TLabel;
     AdvGroupBox1: TAdvGroupBox;
     imgBtnKirimTelegram: TImageButton;
-    ImgBtnPilihFile: TImageButton;
-    pnlChooseFile: TPanel;
-    lblPilihFile: TLabel;
     pnlKirimTelegram: TPanel;
     lblKirimTelegram: TLabel;
     btnClosePanelSendTelegram: TImageButton;
-    lblFile: TLabel;
     pnlBase: TPanel;
     lstbxTelegramFileName1: TListBox;
     AdvGroupBox2: TAdvGroupBox;
@@ -62,7 +56,24 @@ type
     imgbtnOpenSent: TImageButton;
     lblOpenSent: TLabel;
     ODTelegram: TOpenDialog;
+    pnlSendTo: TPanel;
+    lblTo: TLabel;
+    cbbxTo: TComboBox;
+    btnUserChat: TSpeedButton;
+    btnBroadcast: TSpeedButton;
+    pnlBroadcast: TPanel;
+    clbBroadcast: TCheckListBox;
+    Label2: TLabel;
+    pnlFileName: TPanel;
+    lblFile: TLabel;
+    pnlChooseFile: TPanel;
+    ImgBtnPilihFile: TImageButton;
+    lblPilihFile: TLabel;
     edtTelegramFileName: TEdit;
+    pnlFilter: TPanel;
+    chkSelectAll: TCheckBox;
+    cbbFilterUserRole: TComboBox;
+    cbbFilterSubRole: TComboBox;
     procedure btnBuatTelegramTerbatasClick(Sender: TObject);
     procedure btnBuatTelegramRahasiaClick(Sender: TObject);
     procedure Button1Click(Sender: TObject);
@@ -83,6 +94,11 @@ type
     procedure lvSentSelectItem(Sender: TObject; Item: TListItem;
       Selected: Boolean);
     procedure lblOpenSentClick(Sender: TObject);
+    procedure btnBroadcastClick(Sender: TObject);
+    procedure btnUserChatClick(Sender: TObject);
+    procedure chkSelectAllClick(Sender: TObject);
+    procedure clbBroadcastClickCheck(Sender: TObject);
+    procedure cbbFilterUserRoleChange(Sender: TObject);
   private
     FLastFileCount: Integer;
     FLastFileName : string;
@@ -94,10 +110,14 @@ type
     ipTelegramSentTo : string;
 
     SourceFile, DestFolder, DestFile, FileName: string;
+
+    procedure IsiFilter;
+    function LolosFilter(u: TUserRole): Boolean;
   public
     { Public declarations }
     fileNameArray : array of string;
     pathFileArray : array of string;
+    TelegramPage      : Byte; {0: userpage; 1: chatpage}
 
     function GetSenderFromPath(FilePath:string):string;
 
@@ -130,6 +150,49 @@ begin
   finally
     Temp.Free;
   end;
+end;
+
+procedure TfrmTelegram.btnBroadcastClick(Sender: TObject);
+var
+  i : Integer;
+  userRoleTemp : TUserRole;
+begin
+  pnlSendTo.Visible := False;
+  pnlBroadcast.Visible := True;
+  pnlFileName.Top := 248;
+
+  if Sender <> nil then
+  begin
+    cbbFilterUserRole.ItemIndex := 0;
+    cbbFilterSubRole.ItemIndex := 0;
+  end;
+
+  IsiFilter;
+  pnlFilter.Visible := True;
+  TelegramPage := 2;
+
+  clbBroadcast.Items.Clear;
+  for i := 0 to simMgrClient.SimUserRole.UserList.Count - 1 do
+  begin
+    userRoleTemp := simMgrClient.SimUserRole.UserList[i];
+    if Assigned(userRoleTemp) and userRoleTemp.isInUse and
+       (userRoleTemp.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) and
+       LolosFilter(userRoleTemp) then
+    begin
+      clbBroadcast.Items.AddObject(userRoleTemp.FData.UserRoleAcronim + ' - ' +
+        userRoleTemp.FSubRoleData.SubRoleIdentifier, userRoleTemp);
+    end;
+  end;
+
+  // buat testing
+  // {$REGION 'Testing chat diri sendiri'}
+  //    clbBroadcast.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
+  // {$ENDREGION}
+
+  clbBroadcast.BringToFront;
+  UpdateClientTelegramList;
+  chkSelectAll.Visible := True;
+  clbBroadcastClickCheck(nil);
 end;
 
 procedure TfrmTelegram.btnBuatTelegramRahasiaClick(Sender: TObject);
@@ -208,7 +271,7 @@ var
 //  SentPath         : string;
 //  SenderFolderName : string;
 //
-//  i           : Integer;
+  i           : Integer;
 //  rec         : TRecTCPFileSync;
 //  FS          : TFileStream;
 //  BufferSize  : Integer;
@@ -236,8 +299,31 @@ begin
     rec.TelegramMessage := FileName;
     rec.TelegramStatus := 0; {centang1}
 
-    simMgrClient.netSend_CmdSendTelegram(rec);
+    if TelegramPage = 2 then
+    begin
+    {broadcast}
+    for i := 0 to clbBroadcast.Items.Count - 1 do
+    begin
+      if clbBroadcast.Checked[i] then
+      begin
+        rec.ReceiverUserRoleId := TUserRole(clbBroadcast.Items.Objects[i]).FData.UserRoleIndex;
+        simMgrClient.netSend_CmdSendTelegram(rec);
+        clbBroadcast.Checked[i] := False;
+      end;
+    end;
+      {reset Select All dan sembunyikan panel bawah jika dipakai}
+      clbBroadcastClickCheck(nil);
+    end
+    else
+    begin
+      {kirim ke satu user}
+      rec.ReceiverUserRoleId := FSelectedUserTelegram.FData.UserRoleIndex;
+      simMgrClient.netSend_CmdSendTelegram(rec);
+    end;
+
     edtTelegramFileName.Text := '';
+//    simMgrClient.netSend_CmdSendTelegram(rec);
+//    edtTelegramFileName.Text := '';
     {$ENDREGION}
 
     ShowMessage('File berhasil dikirim ');
@@ -397,6 +483,21 @@ begin
 //
 end;
 
+procedure TfrmTelegram.btnUserChatClick(Sender: TObject);
+begin
+  pnlSendTo.Visible := True;
+  pnlBroadcast.Visible := False;
+  pnlFileName.Top := 123;
+end;
+
+procedure TfrmTelegram.cbbFilterUserRoleChange(Sender: TObject);
+begin
+  if TelegramPage = 2 then
+    btnBroadcastClick(nil)
+  else
+    UpdateClientTelegramList;
+end;
+
 procedure TfrmTelegram.cbbxToDropDown(Sender: TObject);
 begin
   UpdateClientTelegramList;
@@ -418,6 +519,31 @@ begin
 //  ipTelegramSentTo := userRoleTemp.ConsoleIP;
 end;
 
+procedure TfrmTelegram.chkSelectAllClick(Sender: TObject);
+var
+  i : Integer;
+begin
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+    clbBroadcast.Checked[i] := chkSelectAll.Checked;
+
+  clbBroadcastClickCheck(nil);  // supaya pnlBottomChat ikut diperbarui
+end;
+
+procedure TfrmTelegram.clbBroadcastClickCheck(Sender: TObject);
+var
+  i, jumlah : Integer;
+begin
+  jumlah := 0;
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+    if clbBroadcast.Checked[i] then
+      Inc(jumlah);
+
+  // OnClick dimatikan sementara agar tidak mencentang ulang semua item
+  chkSelectAll.OnClick := nil;
+  chkSelectAll.Checked := (jumlah > 0) and (jumlah = clbBroadcast.Items.Count);
+  chkSelectAll.OnClick := chkSelectAllClick;
+end;
+
 procedure TfrmTelegram.FormShow(Sender: TObject);
 begin
   pnlSendTelegram.Visible := False;
@@ -436,6 +562,39 @@ begin
   cbbxTo.ItemIndex := -1;
   ipTelegramSentTo := '';
   frmTelegram.Width := 681;
+end;
+
+procedure TfrmTelegram.IsiFilter;
+var
+  i : Integer;
+  u : TUserRole;
+  userRole, subRole : string;
+begin
+  userRole := cbbFilterUserRole.Text;
+  subRole := cbbFilterSubRole.Text;
+
+  cbbFilterUserRole.Items.Text := 'All User Role';
+  cbbFilterSubRole.Items.Text := 'All Sub Role';
+
+  for i := 0 to simMgrClient.SimUserRole.UserList.Count - 1 do
+  begin
+    u := simMgrClient.SimUserRole.UserList[i];
+    if Assigned(u) and u.isInUse and
+       (u.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
+    begin
+      if cbbFilterUserRole.Items.IndexOf(u.FData.UserRoleAcronim) < 0 then
+        cbbFilterUserRole.Items.Add(u.FData.UserRoleAcronim);
+      if cbbFilterSubRole.Items.IndexOf(u.FSubRoleData.SubRoleIdentifier) < 0 then
+        cbbFilterSubRole.Items.Add(u.FSubRoleData.SubRoleIdentifier);
+    end;
+  end;
+
+  {kembalikan pilihan; kalau sudah tidak ada, kembali ke "Semua"}
+  cbbFilterUserRole.ItemIndex := cbbFilterUserRole.Items.IndexOf(userRole);
+  if cbbFilterUserRole.ItemIndex < 0 then cbbFilterUserRole.ItemIndex := 0;
+
+  cbbFilterSubRole.ItemIndex := cbbFilterSubRole.Items.IndexOf(subRole);
+  if cbbFilterSubRole.ItemIndex < 0 then cbbFilterSubRole.ItemIndex := 0;
 end;
 
 procedure TfrmTelegram.lblOpenClick(Sender: TObject);
@@ -559,6 +718,13 @@ begin
   end;
 
 //  UpdateFilenameComboBox;
+end;
+
+function TfrmTelegram.LolosFilter(u: TUserRole): Boolean;
+begin
+  Result := (TelegramPage <> 2) or
+    ((cbbFilterUserRole.ItemIndex <= 0) or (cbbFilterUserRole.Text = u.FData.UserRoleAcronim)) and
+    ((cbbFilterSubRole.ItemIndex <= 0) or (cbbFilterSubRole.Text = u.FSubRoleData.SubRoleIdentifier));
 end;
 
 procedure TfrmTelegram.lvInboxSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
@@ -745,9 +911,42 @@ end;
 
 procedure TfrmTelegram.UpdateClientTelegramList;
 var
-  i : Integer;
+//  i : Integer;
+//  userRoleTemp : TUserRole;
+  i, j : Integer;
   userRoleTemp : TUserRole;
+  telegramTemp : TTelegram;
+  sumTemp : Integer;
+  idx : Integer;
 begin
+  {$REGION ' LAMA '}
+//  cbbxTo.Items.Clear;
+//
+//  for i := 0 to SimManager.SimUserRole.UserList.Count - 1 do
+//  begin
+//    userRoleTemp := simMgrClient.SimUserRole.UserList[i];
+//    if Assigned(userRoleTemp) then
+//    begin
+//      if (userRoleTemp.isInUse) and (userRoleTemp.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
+//      begin
+//        cbbxTo.Items.AddObject(userRoleTemp.FData.UserRoleAcronim + ' - ' + userRoleTemp.FSubRoleData.SubRoleIdentifier, userRoleTemp);
+//      end;
+//    end;
+//  end;
+//
+//  // Testing
+////  {$REGION 'Testing chat diri sendiri'}
+////    cbbxTo.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);
+////  {$ENDREGION}
+//
+//  if cbbxTo.Items.Count > 0 then
+//  begin
+//    cbbxTo.ItemIndex := 0;
+//    cbbxToSelect(nil);
+//  end;
+  {$ENDREGION}
+
+  {$REGION ' BARU '}
   cbbxTo.Items.Clear;
 
   for i := 0 to SimManager.SimUserRole.UserList.Count - 1 do
@@ -755,11 +954,36 @@ begin
     userRoleTemp := simMgrClient.SimUserRole.UserList[i];
     if Assigned(userRoleTemp) then
     begin
-      if (userRoleTemp.isInUse) and (userRoleTemp.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
+      if (userRoleTemp.isInUse) and
+         (userRoleTemp.FData.UserRoleIndex <> simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) then
       begin
-        cbbxTo.Items.AddObject(userRoleTemp.FData.UserRoleAcronim + ' - ' + userRoleTemp.FSubRoleData.SubRoleIdentifier, userRoleTemp);
+        sumTemp := 0;
+        for j := 0 to SimManager.SimTelegram.TelegramList.Count - 1 do
+        begin
+          telegramTemp := SimManager.SimTelegram.TelegramList.Items[j];
+
+          if (telegramTemp.IdUserRoleSendingTelegram = userRoleTemp.FData.UserRoleIndex) and
+             (telegramTemp.IdUserRoleReceiveTelegram = simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleIndex) and
+             (telegramTemp.TelegramStatus <> 2) then
+          begin
+            sumTemp := sumTemp + 1;
+          end;
+        end;
+
+        if sumTemp > 0 then
+          cbbxTo.Items.AddObject(userRoleTemp.FData.UserRoleAcronim + ' - ' + userRoleTemp.FSubRoleData.SubRoleIdentifier + '     (' + sumTemp.ToString + ' Unread)', userRoleTemp)
+        else
+          cbbxTo.Items.AddObject(userRoleTemp.FData.UserRoleAcronim + ' - ' + userRoleTemp.FSubRoleData.SubRoleIdentifier, userRoleTemp);
       end;
     end;
+  end;
+
+  {salin teks (beserta jumlah unread) ke list broadcast jika memakai clbBroadcast yang sama}
+  for i := 0 to clbBroadcast.Items.Count - 1 do
+  begin
+    idx := cbbxTo.Items.IndexOfObject(clbBroadcast.Items.Objects[i]);
+    if idx >= 0 then
+      clbBroadcast.Items[i] := cbbxTo.Items[idx];
   end;
 
   // Testing
@@ -772,6 +996,7 @@ begin
     cbbxTo.ItemIndex := 0;
     cbbxToSelect(nil);
   end;
+  {$ENDREGION}
 end;
 
 end.
