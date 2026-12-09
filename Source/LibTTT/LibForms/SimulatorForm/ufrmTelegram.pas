@@ -74,6 +74,7 @@ type
     chkSelectAll: TCheckBox;
     cbbFilterUserRole: TComboBox;
     cbbFilterSubRole: TComboBox;
+    Label4: TLabel;
     procedure btnBuatTelegramTerbatasClick(Sender: TObject);
     procedure btnBuatTelegramRahasiaClick(Sender: TObject);
     procedure Button1Click(Sender: TObject);
