@@ -494,7 +494,7 @@ begin
 
     lstbxFileShareName.Text := '';
     SourceFile := '';
-    ShowMessage('File berhasil dikirim ke ' + IntToStr(penerima.Count) + ' penerima');
+    ShowMessage('File berhasil dikirim');
   finally
     penerima.Free;
   end;

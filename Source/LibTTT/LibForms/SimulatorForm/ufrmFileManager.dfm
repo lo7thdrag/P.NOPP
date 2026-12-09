@@ -3722,10 +3722,6 @@ object frmFileManager: TfrmFileManager
           ItemHeight = 17
           ParentFont = False
           TabOrder = 0
-          ExplicitLeft = 8
-          ExplicitTop = 42
-          ExplicitWidth = 414
-          ExplicitHeight = 809
         end
         object pnlFilter: TPanel
           Left = 0
@@ -3737,9 +3733,6 @@ object frmFileManager: TfrmFileManager
           Color = 15979925
           ParentBackground = False
           TabOrder = 1
-          ExplicitLeft = 8
-          ExplicitTop = 851
-          ExplicitWidth = 414
           object cbbFilterUserRole: TComboBox
             Left = 129
             Top = 0
