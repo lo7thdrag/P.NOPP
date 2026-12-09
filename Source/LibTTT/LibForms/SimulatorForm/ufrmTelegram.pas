@@ -301,16 +301,23 @@ begin
 
     if TelegramPage = 2 then
     begin
-    {broadcast}
-    for i := 0 to clbBroadcast.Items.Count - 1 do
-    begin
-      if clbBroadcast.Checked[i] then
+      {broadcast}
+      for i := 0 to clbBroadcast.Items.Count - 1 do
       begin
-        rec.ReceiverUserRoleId := TUserRole(clbBroadcast.Items.Objects[i]).FData.UserRoleIndex;
-        simMgrClient.netSend_CmdSendTelegram(rec);
-        clbBroadcast.Checked[i] := False;
+        if clbBroadcast.Checked[i] then
+        begin
+          if Assigned(clbBroadcast.Items.Objects[i]) and
+             (clbBroadcast.Items.Objects[i] is TUserRole) then
+          begin
+            rec.ReceiverUserRoleId := TUserRole(clbBroadcast.Items.Objects[i]).FData.UserRoleIndex;
+            simMgrClient.netSend_CmdSendTelegram(rec);
+          end;
+          clbBroadcast.Checked[i] := False;
+        end;
+//          rec.ReceiverUserRoleId := TUserRole(clbBroadcast.Items.Objects[i]).FData.UserRoleIndex;
+//          simMgrClient.netSend_CmdSendTelegram(rec);
+//          clbBroadcast.Checked[i] := False;
       end;
-    end;
       {reset Select All dan sembunyikan panel bawah jika dipakai}
       clbBroadcastClickCheck(nil);
     end
