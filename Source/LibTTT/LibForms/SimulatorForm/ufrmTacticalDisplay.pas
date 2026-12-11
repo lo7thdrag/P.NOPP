@@ -424,43 +424,43 @@ begin
         case vGameDataSetting.Role of
           0: // INWO
           begin
-            if (subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and
+            if {(subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and}
                (subRoleTemp.FData.SubRoleAcronim <> 'KOGAB') then
               Continue;
           end;
           1: // ATWO
           begin
-            if (subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and
+            if {(subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and}
                (subRoleTemp.FData.SubRoleAcronim <> 'KOGASGABFIB') then
               Continue;
           end;
           2: // NTWO
           begin
-            if (subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and
+            if {(subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and}
                (subRoleTemp.FData.SubRoleAcronim <> 'KOGASGABLA') then
               Continue;
           end;
           3: // ALWO
           begin
-            if (subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and
+            if {(subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and}
                (subRoleTemp.FData.SubRoleAcronim <> 'KOGASRATMIN') then
               Continue;
           end;
           4: // CDWO
           begin
-            if (subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and
+            if {(subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and}
                (subRoleTemp.FData.SubRoleAcronim <> 'KOGASHANTAI') then
               Continue;
           end;
           5: // LFWO
           begin
-            if (subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and
+            if {(subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and}
                (subRoleTemp.FData.SubRoleAcronim <> 'PASRAT') then
               Continue;
           end;
           6: // SUWO
           begin
-            if (subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and
+            if {(subRoleTemp.FData.SubRoleAcronim <> 'WASDAL') and}
                (subRoleTemp.FData.SubRoleAcronim <> 'SATGASDUK') then
               Continue;
           end;
@@ -958,7 +958,7 @@ var
 begin
   Result := False;
 
-  FselectedUserRole := simMgrClient.SimUserRole.getUserRoleByID(73);
+  FselectedUserRole := simMgrClient.SimUserRole.getUserRoleByID(vGameDataSetting.InstrukturID);
 
   if Assigned(FselectedUserRole) then
   begin
