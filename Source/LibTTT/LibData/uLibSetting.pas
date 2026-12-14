@@ -99,6 +99,7 @@ type
     LogData : Boolean;
     DelaySendData : Cardinal;
     Role : Integer; {0:INWO; 1:ATWO; 2:NTWO; 3:ALWO; 4:CDWO; 5:LFWO; 6:SUWO;}
+    InstrukturID : Integer;
 
 //    ScenarioID : Integer;
 //    RootRecordPath : string;
@@ -352,6 +353,7 @@ begin
 
     ImageBackgroundLogin := IniFReadstring(inif, c_gdata, 'ImageBackgroundLogin' , '');
     Role                 := INIFReadInteger(IniF, c_gdata, 'Role', 0);
+    InstrukturID         := INIFReadInteger(IniF, c_gdata, 'InstrukturID', 76);
   end;
   inif.Free;
 
@@ -376,8 +378,10 @@ begin
 //    WriteBool(c_gdata, 'FormSituationBoard', FormSituationBoard);
     WriteBool(c_gdata, 'FormController', FormController);
     WriteString(c_gdata, 'FileDirectory', FileDirectory);
+    WriteInteger(c_gdata, 'InstrukturID', InstrukturID);
 
-//    WriteInteger (c_gdata,  'scenarioid',  ScenarioID);
+
+//    WriteInteger ('c_gdata,  'scenarioid',  ScenarioID);
 //    WriteInteger(c_gdata, 'gameplaymode',  GamePlayMode.GameType);
 //    WriteString(c_gdata, 'recplayname',    GamePlayMode.RecFileName);
   end;
