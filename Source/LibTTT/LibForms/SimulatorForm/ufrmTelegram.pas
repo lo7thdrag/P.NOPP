@@ -988,14 +988,6 @@ begin
     end;
   end;
 
-  {salin teks (beserta jumlah unread) ke list broadcast jika memakai clbBroadcast yang sama}
-  for i := 0 to clbBroadcast.Items.Count - 1 do
-  begin
-    idx := cbbxTo.Items.IndexOfObject(clbBroadcast.Items.Objects[i]);
-    if idx >= 0 then
-      clbBroadcast.Items[i] := cbbxTo.Items[idx];
-  end;
-
   // Testing
 //  {$REGION 'Testing chat diri sendiri'}
 //    cbbxTo.Items.AddObject('[SELF TEST] ' + simMgrClient.MyConsoleData.UserRoleData.FData.UserRoleAcronim, simMgrClient.MyConsoleData.UserRoleData);

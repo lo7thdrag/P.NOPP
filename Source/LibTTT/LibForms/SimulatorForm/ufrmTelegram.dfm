@@ -2419,8 +2419,6 @@ object frmTelegram: TfrmTelegram
               ParentColor = False
               TabOrder = 0
               OnClick = chkSelectAllClick
-              ExplicitLeft = 7
-              ExplicitHeight = 22
             end
             object cbbFilterUserRole: TComboBox
               Left = 132
